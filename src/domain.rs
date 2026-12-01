@@ -171,10 +171,6 @@ impl Flag {
         self.updated_at
     }
 
-    pub fn is_enabled(&self) -> bool {
-        self.status() == FlagStatus::Enabled
-    }
-
     pub fn is_archived(&self) -> bool {
         self.status() == FlagStatus::Archived
     }

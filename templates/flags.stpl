@@ -78,24 +78,24 @@
             white-space: nowrap;
         }
 
-        .flag-key {
+        .flag-key-link {
             font-size: 12px;
             color: var(--ink);
             text-decoration: none;
             border-bottom: 1px dotted var(--muted);
         }
 
-        .flag-key:hover {
+        .flag-key-link:hover {
             border-bottom: 1px solid var(--ink);
         }
 
-        .flag-key.archived {
+        .flag-key-link.archived {
             color: var(--muted);
             text-decoration: line-through;
             border-bottom: none;
         }
 
-        .flag-key.archived:hover {
+        .flag-key-link.archived:hover {
             color: var(--ink);
         }
 
@@ -154,11 +154,9 @@
         </thead>
         <tbody>
             <% for row in &self.rows { %>
-                <tr data-key="<%= row.key() %>"
-                    data-status="<%= row.filter() %>"
-                    <% if row.is_archived() { %>hidden<% } %>>
+                <tr data-key="<%= row.key() %>" data-status="<%= row.filter() %>" <% if row.is_archived() { %>hidden<% } %>>
                     <td class="cell-key">
-                        <a class="flag-key <%= row.status_modifier() %>" href="/admin/flags/<%= row.key() %>"><%= row.key() %></a>
+                        <a class="flag-key-link <%= row.status_modifier() %>" href="/admin/flags/<%= row.key() %>"><%= row.key() %></a>
                     </td>
                     <td class="cell-status">
                         <span class="dot <%= row.status_modifier() %>"></span><%= row.status_label() %>

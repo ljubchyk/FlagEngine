@@ -4,7 +4,6 @@ use axum::{
     response::{Html, Redirect},
     routing::{get, post},
 };
-use sailfish::Template;
 use serde::Deserialize;
 use time::OffsetDateTime;
 
@@ -12,16 +11,23 @@ use crate::{
     app_error::AppError::{self, FlagNotFound}, domain::{DomainEvent, EventPayload, Flag, FlagStatus}, flag_repo::FlagFilter, http::AppState,
 };
 
+use maud::{html, Markup, PreEscaped, DOCTYPE};
+
+const STYLES: &str = include_str!("../templates/styles.css");
+// const FLAGS_CSS: &str = include_str!("../templates/flags.css");
+const FLAGS_JS: &str = include_str!("../templates/flags.js");
+const NEW_CSS: &str = include_str!("../templates/new.css");
+
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/admin", get(flags_page))
-        // .route("/admin/flags", post(create_flag))
-        // .route("/admin/flags/new", get(new_flag_page))
-        // .route("/admin/flags/{key}", get(flag_page))
-        // .route("/admin/flags/{key}/enable", post(enable_flag))
-        // .route("/admin/flags/{key}/disable", post(disable_flag))
-        // .route("/admin/flags/{key}/archive", post(archive_flag))
-        // .route("/admin/flags/{key}/audit", get(audit_flag))
+        .route("/admin/flags", post(create_flag))
+        .route("/admin/flags/new", get(new_flag_page))
+        .route("/admin/flags/{key}", get(flag_page))
+        .route("/admin/flags/{key}/enable", post(enable_flag))
+        .route("/admin/flags/{key}/disable", post(disable_flag))
+        .route("/admin/flags/{key}/archive", post(archive_flag))
+        .route("/admin/flags/{key}/audit", get(audit_flag_page))
 }
 
 fn format_utc(ms: i64) -> String {
@@ -39,8 +45,17 @@ fn format_utc(ms: i64) -> String {
     )
 }
 
-pub struct FlagRow {
-    pub flag: Flag,
+mod paths {
+    pub fn flag(key: &str) -> String { format!("/admin/flags/{key}") }
+    pub fn enable(key: &str) -> String { format!("/admin/flags/{key}/enable") }
+    pub fn disable(key: &str) -> String { format!("/admin/flags/{key}/disable") }
+    pub fn archive(key: &str) -> String { format!("/admin/flags/{key}/archive") }
+    pub fn audit(key: &str) -> String { format!("/admin/flags/{key}/audit") }
+    pub const NEW: &str = "/admin/flags/new";
+}
+
+struct FlagRow {
+    flag: Flag,
     pub updated_at: String,
 }
 
@@ -94,192 +109,384 @@ impl FlagRow {
             FlagStatus::Archived => "archived",
         }
     }
+
+    pub fn url(&self) -> String { paths::flag(self.key()) }
+    pub fn enable_url(&self) -> String { paths::enable(self.key()) }
+    pub fn disable_url(&self) -> String { paths::disable(self.key()) }
+    pub fn archive_url(&self) -> String { paths::archive(self.key()) }
 }
 
-#[derive(Template)]
-#[template(path = "flags.stpl")]
-struct FlagsPage {
-    rows: Vec<FlagRow>,
+struct EventRow {
+    event: DomainEvent,
+    pub created_at: String,
 }
 
-async fn flags_page(
+impl EventRow {
+    pub fn new(event: DomainEvent) -> Self {
+        Self { 
+            created_at: format_utc(event.occurred_at),
+            event 
+        }
+    }
+
+    pub fn actor(&self) -> &str {
+        &self.event.actor
+    }
+
+    pub fn action(&self) -> &str {
+        match self.event.payload {
+            EventPayload::FlagCreated { .. } => "created",
+            EventPayload::FlagEnabled => "enabled",
+            EventPayload::FlagDisabled => "disabled",
+            EventPayload::FlagArchived => "archived",
+        }
+    }
+}
+
+fn layout(title: &str, css: &str, body: Markup) -> Markup {
+    html! {
+        (DOCTYPE)
+        html lang="uk" style="scrollbar-gutter: stable;" {
+            head {
+                meta charset="UTF-8";
+                meta name="viewport" content="width=device-width, initial-scale=1.0";
+                title { "FlagEngine - " (title) }
+                link rel="icon" href="data:,";
+                style { (PreEscaped(STYLES)) (PreEscaped(css)) }
+            }
+            body { (body) }
+        }
+    }
+}
+
+fn status_badge(row: &FlagRow) -> Markup {
+    html! {
+        span {
+            span class={ "dot " (row.status_modifier()) } {}
+            (row.status_label())
+        }
+    }
+}
+
+fn flags_view(rows: &[FlagRow]) -> Markup {
+    layout("Flags", "", html! {
+        div.header {
+            h1 { "Flags" }
+            a.btn-primary href=(paths::NEW) { "+ New Flag" }
+        }
+
+        div.sub-header {
+            button.tab.active data-tab="" data-status="0" { "Active" }
+            button.tab data-tab="" data-status="1" { "Archived" }
+            button.tab data-tab="" data-status="2" { "All" }
+            span.divider {}
+            input #q.search type="search" placeholder="Search by key..."
+                autocomplete="off" spellcheck="false";
+        }
+
+        table {
+            thead {
+                tr {
+                    th { "Key" }
+                    th.col-flag-status { "Status" }
+                    th.col-time { "Updated (UTC)" }
+                    th.col-flag-actions { "Action" }
+                }
+            }
+            tbody {
+                @for row in rows {
+                    tr data-key=(row.key()) data-status=(row.filter()) hidden[row.is_archived()] {
+                        td.cell-flag-key {
+                            a class={ "flag-key-link " (row.status_modifier()) }
+                                href={ (row.url()) } { (row.key()) }
+                        }
+                        td {
+                            span class={ "dot " (row.status_modifier()) } {}
+                            (row.status_label())
+                        }
+                        td.time { (row.updated_at) }
+                        td.cell-flag-actions {
+                            @if row.can_enable() {
+                                form.flag-action-form method="POST"
+                                    action={ (row.enable_url()) } {
+                                    button.flag-action-button { "turn on" }
+                                }
+                            }
+                            @if row.can_disable() {
+                                form.flag-action-form method="POST"
+                                    action={ (&row.disable_url()) } {
+                                    button.flag-action-button { "turn off" }
+                                }
+                            }
+                            @if row.can_archive() {
+                                form.flag-action-form method="POST"
+                                    action={ (&row.archive_url()) }
+                                    onsubmit="return confirm('Archive this flag? It cannot be restored and the key cannot be reused.')" {
+                                    button.flag-action-button { "archive" }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        div.empty #empty hidden { "No flags found." }
+
+        script { (PreEscaped(FLAGS_JS)) }
+    })
+}
+
+fn events_table(events: &[EventRow]) -> Markup {
+    html! {
+        table {
+            thead {
+                tr {
+                    th.col-time { "Time (UTC)" }
+                    th.col-actor { "Actor" }
+                    th { "Action" }
+                }
+            }
+            tbody {
+                @for event in events {
+                    tr {
+                        td.time { (event.created_at) }
+                        td.actor { (event.actor()) }
+                        td { (event.action()) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
+    let key = row.key();
+
+    layout(key, "", html! {
+        div.header {
+            h1 { "Flag" }
+            a.back href="/admin" { "← Flags" }
+        }
+
+        div.sub-header {
+            span class={ "flag-key-heading " (row.status_modifier()) } { (key) }
+            span { (status_badge(row)) }
+            span.time.u-end { "Updated " (row.updated_at) " UTC" }
+        }
+
+        @if !row.is_archived() {
+            div.actions {
+                @if row.can_disable() {
+                    form method="POST" action={ "/admin/flags/" (key) "/disable?next=flag" } {
+                        button.btn-primary { "Turn off" }
+                    }
+                }
+                @if row.can_enable() {
+                    form method="POST" action={ "/admin/flags/" (key) "/enable?next=flag" } {
+                        button.btn-primary { "Turn on" }
+                    }
+                }
+                @if row.can_archive() {
+                    form method="POST" action={ "/admin/flags/" (key) "/archive?next=flag" }
+                        onsubmit="return confirm('Archive this flag? It cannot be restored and the key cannot be reused.')" {
+                        button.btn-secondary { "Archive" }
+                    }
+                }
+            }
+        }
+
+        h2.section { "History" }
+        @if events.is_empty() {
+            div.empty { "No events yet." }
+        } @else {
+            (events_table(events))
+            @if has_more {
+                a.more href={ (paths::audit(key)) } { "All history →" }
+            }
+        }
+    })
+}
+
+async fn flags_page(State(state): State<AppState>) -> Result<Html<String>, AppError> {
+    let service = state.service.clone();
+    let flags = tokio::task::spawn_blocking(move || service.find_flags(FlagFilter::All)).await??;
+
+    let rows: Vec<FlagRow> = flags.into_iter().map(FlagRow::new).collect();
+    Ok(Html(flags_view(&rows).into_string()))
+}
+
+async fn flag_page(
     State(state): State<AppState>,
+    Path(key): Path<String>,
 ) -> Result<Html<String>, AppError> {
     let service = state.service.clone();
 
-    let flags = tokio::task::spawn_blocking(move || service.find_flags(FlagFilter::All)).await??;
+    let (flag, audit) = tokio::task::spawn_blocking(move || {
+        let flag = service
+            .find_flag(&key)?
+            .ok_or_else(|| FlagNotFound(key.clone()))?;
 
-    let page = FlagsPage {
-        rows: flags.into_iter().map(FlagRow::new).collect(),
-    };
-    Ok(Html(page.render()?))
+        let audit = service.find_audit(&key, None, 5)?;
+
+        Ok::<_, AppError>((flag, audit))
+    })
+    .await??;
+
+    let flag_row = FlagRow::new(flag);
+    let event_rows: Vec<EventRow> = audit.events.into_iter().map(EventRow::new).collect();
+    let has_more = audit.next_before.is_some();
+
+    Ok(Html(flag_view(&flag_row, &event_rows, has_more).into_string()))
 }
 
-// #[derive(Deserialize)]
-// struct CreateForm {
-//     key: String,
-// }
+#[derive(Deserialize)]
+struct CreateForm {
+    key: String,
+}
 
-// async fn create_flag(
-//     State(state): State<AppState>,
-//     Form(form): Form<CreateForm>,
-// ) -> Result<Redirect, AppError> {
-//     let service = state.service.clone();
+async fn create_flag(
+    State(state): State<AppState>,
+    Form(form): Form<CreateForm>,
+) -> Result<Redirect, AppError> {
+    let service = state.service.clone();
 
-//     tokio::task::spawn_blocking(move || service.create_flag(form.key, "admin".to_owned()))
-//         .await??;
+    tokio::task::spawn_blocking(move || service.create_flag(form.key, "admin".to_owned()))
+        .await??;
 
-//     Ok(Redirect::to("/admin"))
-// }
+    Ok(Redirect::to("/admin"))
+}
 
-// #[derive(Deserialize)]
-// struct Next {
-//     next: Option<String>,
-// }
+async fn new_flag_page() -> Result<Html<String>, AppError> {
+    Ok(Html(new_flag_view().into_string()))
+}
 
-// impl Next {
-//     fn target(&self, key: &str) -> String {
-//         match self.next.as_deref() {
-//             Some("flag") => format!("/admin/flags/{key}"),
-//             _ => "/admin".to_owned(),
-//         }
-//     }
-// }
+fn new_flag_view() -> Markup {
+    layout("New flag", NEW_CSS, html! {
+        div.header {
+            h1 { "New flag" }
+            a.back href="/admin/flags" { "← Flags" }
+        }
 
-// async fn enable_flag(
-//     State(state): State<AppState>,
-//     Path(key): Path<String>,
-//     Query(next): Query<Next>,
-// ) -> Result<Redirect, AppError> {
-//     let service = state.service.clone();
-//     let back = next.target(&key);
-//     tokio::task::spawn_blocking(move || service.enable_flag(key, "admin".to_owned())).await??;
-//     Ok(Redirect::to(&back))
-// }
+        form method="POST"
+            action={ (&paths::NEW) } {
+                label for="key" { "Key" }
+                input #key name="key" type="text" autofocus
+                    autocomplete="off" spellcheck="false";
+                p.hint {
+                    r#"1-64 characters: a-z, 0-9, ".", "_" and "-"."#
+                    br;
+                    "Must start and end with a letter or digit."
+                    br;
+                    "The key cannot be changed later and cannot be reused after archiving."
+                }
+                div.actions {
+                    button.btn-primary type="submit" { "Create" }
+                    a.cancel href="/admin" { "Cancel" }
+                }
+            }
+    })
+}
 
-// async fn disable_flag(
-//     State(state): State<AppState>,
-//     Path(key): Path<String>,
-//     Query(next): Query<Next>,
-// ) -> Result<Redirect, AppError> {
-//     let service = state.service.clone();
-//     let back = next.target(&key);
-//     tokio::task::spawn_blocking(move || service.disable_flag(key, "admin".to_owned())).await??;
-//     Ok(Redirect::to(&back))
-// }
+#[derive(Deserialize)]
+struct Next {
+    next: Option<String>,
+}
 
-// async fn archive_flag(
-//     State(state): State<AppState>,
-//     Path(key): Path<String>,
-//     Query(next): Query<Next>,
-// ) -> Result<Redirect, AppError> {
-//     let service = state.service.clone();
-//     let back = next.target(&key);
-//     tokio::task::spawn_blocking(move || service.archive_flag(key, "admin".to_owned())).await??;
-//     Ok(Redirect::to(&back))
-// }
+impl Next {
+    fn target(&self, key: &str) -> String {
+        match self.next.as_deref() {
+            Some("flag") => format!("/admin/flags/{key}"),
+            _ => "/admin".to_owned(),
+        }
+    }
+}
 
-// #[derive(Template)]
-// #[template(path = "new.stpl")]
-// struct NewFlagView;
+async fn enable_flag(
+    State(state): State<AppState>,
+    Path(key): Path<String>,
+    Query(next): Query<Next>,
+) -> Result<Redirect, AppError> {
+    let service = state.service.clone();
+    let back = next.target(&key);
+    tokio::task::spawn_blocking(move || service.enable_flag(key, "admin".to_owned())).await??;
+    Ok(Redirect::to(&back))
+}
 
-// async fn new_flag_page() -> Result<Html<String>, AppError> {
-//     Ok(Html(NewFlagView.render()?))
-// }
+async fn disable_flag(
+    State(state): State<AppState>,
+    Path(key): Path<String>,
+    Query(next): Query<Next>,
+) -> Result<Redirect, AppError> {
+    let service = state.service.clone();
+    let back = next.target(&key);
+    tokio::task::spawn_blocking(move || service.disable_flag(key, "admin".to_owned())).await??;
+    Ok(Redirect::to(&back))
+}
 
-// struct EventView {
-//     actor: String,
-//     action: &'static str,
-//     created_at: String,
-// }
+async fn archive_flag(
+    State(state): State<AppState>,
+    Path(key): Path<String>,
+    Query(next): Query<Next>,
+) -> Result<Redirect, AppError> {
+    let service = state.service.clone();
+    let back = next.target(&key);
+    tokio::task::spawn_blocking(move || service.archive_flag(key, "admin".to_owned())).await??;
+    Ok(Redirect::to(&back))
+}
 
-// fn event_views(events: &[DomainEvent]) -> Vec<EventView> {
-//     events
-//         .iter()
-//         .map(|e| EventView {
-//             actor: e.actor.clone(),
-//             action: match e.payload {
-//                 EventPayload::FlagCreated { .. } => "Created",
-//                 EventPayload::FlagEnabled => "Enabled",
-//                 EventPayload::FlagDisabled => "Disabled",
-//                 EventPayload::FlagArchived => "Archived",
-//             },
-//             created_at: format_utc(e.occurred_at),
-//         })
-//         .collect()
-// }
+#[derive(Deserialize)]
+struct AuditQuery {
+    before: Option<i64>,
+}
 
-// #[derive(Deserialize)]
-// struct AuditQuery {
-//     before: Option<i64>,
-// }
+async fn audit_flag_page(
+    State(state): State<AppState>,
+    Path(key): Path<String>,
+    Query(query): Query<AuditQuery>,
+) -> Result<Html<String>, AppError> {
+    let service = state.service.clone();
 
-// #[derive(Template)]
-// #[template(path = "audit.stpl")]
-// struct AuditView {
-//     flag: Flag,
-//     events: Vec<EventView>,
-//     next_before: Option<i64>,
-// }
+    let (flag, audit) = tokio::task::spawn_blocking(move || {
+        let flag = service
+            .find_flag(&key)?
+            .ok_or_else(|| FlagNotFound(key.clone()))?;
 
-// async fn audit_flag(
-//     State(state): State<AppState>,
-//     Path(key): Path<String>,
-//     Query(query): Query<AuditQuery>,
-// ) -> Result<Html<String>, AppError> {
-//     let service = state.service.clone();
+        let audit = service.find_audit(&key, query.before, 20)?;
 
-//     let (flag, audit) = tokio::task::spawn_blocking(move || {
-//         let flag = service
-//             .find_flag(&key)?
-//             .ok_or_else(|| FlagNotFound(key.clone()))?;
+        Ok::<_, AppError>((flag, audit))
+    })
+    .await??;
 
-//         let audit = service.find_audit(&key, query.before, 20)?;
+    let flag_row = FlagRow::new(flag);
+    let event_rows: Vec<EventRow> = audit.events.into_iter().map(EventRow::new).collect();
+    let next_before = audit.next_before;
 
-//         Ok::<_, AppError>((flag, audit))
-//     })
-//     .await??;
+    Ok(Html(audit_view(&flag_row, &event_rows, next_before).into_string()))
+}
 
-//     let page = AuditView {
-//         flag,
-//         events: event_views(&audit.events),
-//         next_before: audit.next_before,
-//     };
+fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> Markup {
+    let key = row.key();
 
-//     Ok(Html(page.render()?))
-// }
+    layout(key, "", html! {
+        div.header {
+            h1 { "History" }
+            a.back href={"/admin/flags/" (key)} { "← Flag" }
+        }
 
-// #[derive(Template)]
-// #[template(path = "flag.stpl")]
-// struct FlagPageView {
-//     flag: Flag,
-//     updated_at: String,
-//     events: Vec<EventView>,
-//     has_more: bool,
-// }
+        div.sub-header {
+            span class={ "flag-key-heading " (row.status_modifier()) } { (key) }
+            span { (status_badge(row)) }
+            span.time.u-end { "Updated " (row.updated_at) " UTC" }
+        }
 
-// async fn flag_page(
-//     State(state): State<AppState>,
-//     Path(key): Path<String>,
-// ) -> Result<Html<String>, AppError> {
-//     let service = state.service.clone();
-
-//     let (flag, audit) = tokio::task::spawn_blocking(move || {
-//         let flag = service
-//             .find_flag(&key)?
-//             .ok_or_else(|| FlagNotFound(key.clone()))?;
-
-//         let audit = service.find_audit(&key, None, 5)?;
-
-//         Ok::<_, AppError>((flag, audit))
-//     })
-//     .await??;
-
-//     let page = FlagPageView {
-//         updated_at: format_utc(flag.updated_at()),
-//         events: event_views(&audit.events),
-//         has_more: audit.next_before.is_some(),
-//         flag,
-//     };
-//     Ok(Html(page.render()?))
-// }
+        h2.section { "History" }
+        @if events.is_empty() {
+            div.empty { "No events yet." }
+        } @else {
+            (events_table(events))
+            @if let Some(before) = next_before {
+                a.more href={ "/admin/flags/" (key) "/audit?before=" (&before) } { "All history →" }
+            }
+        }
+    })
+}

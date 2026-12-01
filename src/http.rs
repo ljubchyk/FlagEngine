@@ -30,7 +30,7 @@ impl IntoResponse for AppError {
             AppError::Database(_) => StatusCode::INTERNAL_SERVER_ERROR,
             AppError::Pool(_) => StatusCode::INTERNAL_SERVER_ERROR,
             AppError::Join(_) => StatusCode::INTERNAL_SERVER_ERROR,
-            AppError::Render(_) => StatusCode::INTERNAL_SERVER_ERROR,
+            // AppError::Render(_) => StatusCode::INTERNAL_SERVER_ERROR,
         };
 
         // Внутрішні помилки клієнту не показуємо, лише пишемо в stderr.
