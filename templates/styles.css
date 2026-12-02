@@ -1,5 +1,6 @@
 :root {
     --header-h: 28px;
+    --sub-h: 32px;
 
     --bg: #fff;
     --ink: #111;
@@ -65,7 +66,7 @@ h1 {
     display: flex;
     align-items: center;
     gap: 16px;
-    height: 32px;
+    height: var(--sub-h);
     box-sizing: border-box;
     border-bottom: 1px solid var(--ink);
     margin-bottom: 4px;

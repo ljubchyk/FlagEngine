@@ -368,7 +368,7 @@ fn new_flag_view() -> Markup {
         }
 
         form method="POST"
-            action={ (&paths::NEW) } {
+            action="/admin/flags" {
                 label for="key" { "Key" }
                 input #key name="key" type="text" autofocus
                     autocomplete="off" spellcheck="false";
