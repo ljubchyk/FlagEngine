@@ -14,9 +14,10 @@ use crate::{
 use maud::{html, Markup, PreEscaped, DOCTYPE};
 
 const STYLES: &str = include_str!("../templates/styles.css");
-// const FLAGS_CSS: &str = include_str!("../templates/flags.css");
+const FLAGS_CSS: &str = "";//include_str!("../templates/flags.css");
 const FLAGS_JS: &str = include_str!("../templates/flags.js");
-const NEW_CSS: &str = include_str!("../templates/new.css");
+const NEW_CSS: &str = "";//include_str!("../templates/new.css");
+const ARCHIVE_CONFIRMATION_MSG: &str = "Archive this flag? It cannot be restored and the key cannot be reused.";
 
 pub fn router() -> Router<AppState> {
     Router::new()
@@ -161,15 +162,23 @@ fn layout(title: &str, css: &str, body: Markup) -> Markup {
 
 fn status_badge(row: &FlagRow) -> Markup {
     html! {
-        span {
-            span class={ "dot " (row.status_modifier()) } {}
-            (row.status_label())
+        span class={ "dot " (row.status_modifier()) } {}
+        (row.status_label())
+    }
+}
+
+fn flag_subheader(row: &FlagRow) -> Markup {
+    html! {
+        div.sub-header {
+            span.flag-key-heading { (row.key()) }
+            span { (status_badge(row)) }
+            span.time.u-end { "Updated " (row.updated_at) " UTC" }
         }
     }
 }
 
 fn flags_view(rows: &[FlagRow]) -> Markup {
-    layout("Flags", "", html! {
+    layout("Flags", FLAGS_CSS, html! {
         div.header {
             h1 { "Flags" }
             a.btn-primary href=(paths::NEW) { "+ New Flag" }
@@ -200,29 +209,26 @@ fn flags_view(rows: &[FlagRow]) -> Markup {
                             a class={ "flag-key-link " (row.status_modifier()) }
                                 href={ (row.url()) } { (row.key()) }
                         }
-                        td {
-                            span class={ "dot " (row.status_modifier()) } {}
-                            (row.status_label())
-                        }
+                        td { (status_badge(row)) }
                         td.time { (row.updated_at) }
                         td.cell-flag-actions {
                             @if row.can_enable() {
                                 form.flag-action-form method="POST"
                                     action={ (row.enable_url()) } {
-                                    button.flag-action-button { "turn on" }
+                                    button.btn-inline { "turn on" }
                                 }
                             }
                             @if row.can_disable() {
                                 form.flag-action-form method="POST"
                                     action={ (&row.disable_url()) } {
-                                    button.flag-action-button { "turn off" }
+                                    button.btn-inline { "turn off" }
                                 }
                             }
                             @if row.can_archive() {
                                 form.flag-action-form method="POST"
                                     action={ (&row.archive_url()) }
-                                    onsubmit="return confirm('Archive this flag? It cannot be restored and the key cannot be reused.')" {
-                                    button.flag-action-button { "archive" }
+                                    onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
+                                    button.btn-inline { "archive" }
                                 }
                             }
                         }
@@ -265,14 +271,10 @@ fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
     layout(key, "", html! {
         div.header {
             h1 { "Flag" }
-            a.back href="/admin" { "← Flags" }
+            a.btn-secondary href="/admin" { "← Flags" }
         }
 
-        div.sub-header {
-            span class={ "flag-key-heading " (row.status_modifier()) } { (key) }
-            span { (status_badge(row)) }
-            span.time.u-end { "Updated " (row.updated_at) " UTC" }
-        }
+        (flag_subheader(row))
 
         @if !row.is_archived() {
             div.actions {
@@ -288,7 +290,7 @@ fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
                 }
                 @if row.can_archive() {
                     form method="POST" action={ "/admin/flags/" (key) "/archive?next=flag" }
-                        onsubmit="return confirm('Archive this flag? It cannot be restored and the key cannot be reused.')" {
+                        onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
                         button.btn-secondary { "Archive" }
                     }
                 }
@@ -364,10 +366,10 @@ fn new_flag_view() -> Markup {
     layout("New flag", NEW_CSS, html! {
         div.header {
             h1 { "New flag" }
-            a.back href="/admin/flags" { "← Flags" }
+            a.btn-secondary href="/admin" { "← Flags" }
         }
 
-        form method="POST"
+        form.form-card method="POST"
             action="/admin/flags" {
                 label for="key" { "Key" }
                 input #key name="key" type="text" autofocus
@@ -381,7 +383,7 @@ fn new_flag_view() -> Markup {
                 }
                 div.actions {
                     button.btn-primary type="submit" { "Create" }
-                    a.cancel href="/admin" { "Cancel" }
+                    a.btn-secondary href="/admin" { "Cancel" }
                 }
             }
     })
@@ -470,14 +472,10 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
     layout(key, "", html! {
         div.header {
             h1 { "History" }
-            a.back href={"/admin/flags/" (key)} { "← Flag" }
+            a.btn-secondary href={"/admin/flags/" (key)} { "← Flag" }
         }
 
-        div.sub-header {
-            span class={ "flag-key-heading " (row.status_modifier()) } { (key) }
-            span { (status_badge(row)) }
-            span.time.u-end { "Updated " (row.updated_at) " UTC" }
-        }
+        (flag_subheader(row))
 
         h2.section { "History" }
         @if events.is_empty() {
@@ -485,7 +483,7 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
         } @else {
             (events_table(events))
             @if let Some(before) = next_before {
-                a.more href={ "/admin/flags/" (key) "/audit?before=" (&before) } { "All history →" }
+                a.more href={ "/admin/flags/" (key) "/audit?before=" (&before) } { "Older →" }
             }
         }
     })

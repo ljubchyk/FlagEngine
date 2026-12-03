@@ -2,6 +2,7 @@ const q = document.getElementById("q");
 const tabs = document.querySelectorAll("[data-tab]");
 const rows = document.querySelectorAll("tr[data-key]");
 const empty = document.getElementById("empty");
+
 let status = "0";
 
 function filter() {
@@ -13,6 +14,7 @@ function filter() {
         row.hidden = !(byStatus && byKey);
         if (!row.hidden) shown++;
     }
+
     empty.hidden = shown !== 0;
 }
 
