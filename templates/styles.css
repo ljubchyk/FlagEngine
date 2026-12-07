@@ -333,4 +333,31 @@ input[type="text"]:focus {
 .btn-secondary:focus-visible {
     outline: 1px solid var(--ink);
     outline-offset: 2px;
-}*/
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.breadcrumbs a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible {
+    color: var(--ink);
+    text-decoration: underline;
+    outline: none;
+}
+
+.breadcrumbs .sep {
+    color: var(--muted);
+}
+*/

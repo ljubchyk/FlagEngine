@@ -267,7 +267,6 @@ fn events_table(events: &[EventRow]) -> Markup {
 
 fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
     let key = row.key();
-
     layout(key, "", html! {
         div.header {
             h1 { "Flag" }
@@ -290,7 +289,7 @@ fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
                 }
                 @if row.can_archive() {
                     form method="POST" action={ "/admin/flags/" (key) "/archive?next=flag" }
-                        onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
+                    onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
                         button.btn-secondary { "Archive" }
                     }
                 }
@@ -477,7 +476,6 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
 
         (flag_subheader(row))
 
-        h2.section { "History" }
         @if events.is_empty() {
             div.empty { "No events yet." }
         } @else {
@@ -488,3 +486,37 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
         }
     })
 }
+
+// // Сторінка створення прапорця:
+// nav.breadcrumbs {
+//     a href="/admin" { "Flags" }
+//     span.sep { "/" }
+// }
+// div.header {
+//     h1 { "New flag" }
+// }
+
+// // Сторінка прапорця:
+// nav.breadcrumbs {
+//     a href="/admin" { "Flags" }
+//     span.sep { "/" }
+// }
+// div.header {
+//     h1 { "Flag" }
+// }
+// div.subheader {
+//     span.flag-key title=(key) { (key) }
+//     span.status { (status_label) }
+//     span.updated { (updated_label) }
+// }
+
+// // Сторінка історії:
+// nav.breadcrumbs {
+//     a href="/admin" { "Flags" }
+//     span.sep { "/" }
+//     a href=(paths::flag(key)) { "Flag" }
+//     span.sep { "/" }
+// }
+// div.header {
+//     h1 { "History" }
+// }
