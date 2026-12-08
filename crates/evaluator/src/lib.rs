@@ -4,12 +4,12 @@ use std::collections::HashMap;
 /// Значення, яке повертає прапорець. Поки лише Bool (етап variations додасть інші).
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", content = "value", rename_all = "lowercase")]
+#[serde(untagged)]
 pub enum Value {
     Bool(bool),
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(tag = "op", content = "value", rename_all = "lowercase")]
 pub enum Operator {
     Eq(String),
@@ -17,13 +17,13 @@ pub enum Operator {
     Contains(String),
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Condition {
     pub attribute: String,
     pub operator: Operator,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Rule {
     /// Усі умови мають виконатись (AND). Порожній список означає «всі».
     pub conditions: Vec<Condition>,
@@ -282,4 +282,11 @@ mod tests {
 
         assert!((4_800..=5_200).contains(&enabled), "enabled = {enabled}");
     }
+
+    // #[test]
+    // fn value_json_roundtrip() {
+    //     assert_eq!(serde_json::to_string(&Value::Bool(true)).unwrap(), "true");
+    //     assert_eq!(serde_json::from_str::<Value>("false").unwrap(), Value::Bool(false));
+    //     assert!(serde_json::from_str::<Value>("\"x\"").is_err());
+    // }
 }

@@ -1,3 +1,4 @@
+use evaluator::{Rule, Value};
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -84,6 +85,8 @@ impl TryFrom<&str> for FlagStatus {
 pub struct Flag {
     key: String,
     status: FlagStatus,
+    rules: Vec<Rule>,
+    default: Value,
     updated_at: i64,
 }
 
@@ -94,13 +97,15 @@ impl Flag {
         let flag = Self {
             key,
             status: FlagStatus::Disabled,
+            rules: Vec::new(),
+            default: Value::Bool(false),
             updated_at: now_ms(),
         };
 
         let event = flag.event(
             actor,
             EventPayload::FlagCreated {
-                enabled: true,
+                enabled: false,
             },
         );
 
@@ -152,11 +157,12 @@ impl Flag {
     }
 
     pub(crate) fn restore(key: String, status: FlagStatus, updated_at: i64) -> Self {
-        Self {
-            key,
-            status,
-            updated_at,
-        }
+        todo!()
+        // Self {
+        //     key,
+        //     status,
+        //     updated_at,
+        // }
     }
 
     pub fn key(&self) -> &str {

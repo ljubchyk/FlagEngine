@@ -11,6 +11,8 @@ use crate::db::apply_parameters;
 use crate::handlers::notify_async_subscribers;
 use crate::outbox_repo;
 
+const BATCH_SIZE: u32 = 50;
+
 pub fn spawn_outbox_worker(
     db_path: &str,
     poll_interval: Duration,
@@ -42,7 +44,7 @@ pub fn spawn_outbox_worker(
 }
 
 fn process_pending_messages(conn: &mut Connection, cache: &FlagCache) -> Result<bool> {
-    let rows = outbox_repo::fetch_pending(conn, 50)?;
+    let rows = outbox_repo::fetch_pending(conn, BATCH_SIZE)?;
     if rows.is_empty() {
         return Ok(false);
     }
@@ -74,5 +76,5 @@ fn process_pending_messages(conn: &mut Connection, cache: &FlagCache) -> Result<
     outbox_repo::mark_batch(&tx, &failed_seqs, outbox_repo::OutboxStatus::Failed)?;
     tx.commit()?;
 
-    Ok(processed_count == 50)
+    Ok(processed_count == BATCH_SIZE)
 }

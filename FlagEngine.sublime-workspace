@@ -4,6 +4,10 @@
 		"selected_items":
 		[
 			[
+				"Vec",
+				"vec![…]"
+			],
+			[
 				"Fla",
 				"FlagView"
 			],
@@ -396,355 +400,64 @@
 	"buffers":
 	[
 		{
-			"file": "src/audit_repo.rs",
+			"file": "crates/server/src/domain.rs",
+			"file_size": 5133,
+			"file_write_time": 134412421606080076,
 			"settings":
 			{
-				"buffer_size": 9543,
+				"buffer_size": 5133,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			},
 			"undo_stack":
 			[
-				[
-					5,
-					1,
-					"left_delete",
-					null,
-					"AQAAAJoCAAAAAAAAmgIAAAAAAAAsAQAACgpmbiBhY3Rpb24ocGF5bG9hZDogJkV2ZW50UGF5bG9hZCkgLT4gJidzdGF0aWMgc3RyIHsKICAgIG1hdGNoIHBheWxvYWQgewogICAgICAgIEV2ZW50UGF5bG9hZDo6RmxhZ0NyZWF0ZWQgeyAuLiB9ID0+ICJGbGFnQ3JlYXRlZCIsCiAgICAgICAgRXZlbnRQYXlsb2FkOjpGbGFnRW5hYmxlZCA9PiAiRmxhZ0VuYWJsZWQiLAogICAgICAgIEV2ZW50UGF5bG9hZDo6RmxhZ0Rpc2FibGVkID0+ICJGbGFnRGlzYWJsZWQiLAogICAgICAgIEV2ZW50UGF5bG9hZDo6RmxhZ0FyY2hpdmVkID0+ICJGbGFnQXJjaGl2ZWQiLAogICAgfQp9",
-					"AQAAAAAAAAABAAAAxgMAAAAAAACaAgAAAAAAAAAAAAAAACBA"
-				],
-				[
-					12,
-					3,
-					"left_delete",
-					null,
-					"AwAAABkDAAAAAAAAGQMAAAAAAAAGAAAAYWN0aW9uGAMAAAAAAAAYAwAAAAAAAAEAAAAgFwMAAAAAAAAXAwAAAAAAAAEAAAAs",
-					"AQAAAAAAAAABAAAAGQMAAAAAAAAfAwAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					16,
-					1,
-					"left_delete",
-					null,
-					"AQAAAJUDAAAAAAAAlQMAAAAAAAAkAAAACiAgICAgICAgICAgIGFjdGlvbigmZXZlbnQucGF5bG9hZCks",
-					"AQAAAAAAAAABAAAAuQMAAAAAAACVAwAAAAAAAP///////+9/"
-				]
-			]
-		},
-		{
-			"file": "src/admin.rs",
-			"settings":
-			{
-				"buffer_size": 4746,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			},
-			"undo_stack":
-			[
-				[
-					9,
-					2,
-					"left_delete",
-					null,
-					"AgAAAMQQAAAAAAAAxBAAAAAAAAABAAAALsMQAAAAAAAAwxAAAAAAAAABAAAALg",
-					"AQAAAAAAAAABAAAAxRAAAAAAAADFEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					10,
-					1,
-					"insert",
-					{
-						"characters": "enabled"
-					},
-					"BwAAAMMQAAAAAAAAxBAAAAAAAAAAAAAAxBAAAAAAAADFEAAAAAAAAAAAAADFEAAAAAAAAMYQAAAAAAAAAAAAAMYQAAAAAAAAxxAAAAAAAAAAAAAAxxAAAAAAAADIEAAAAAAAAAAAAADIEAAAAAAAAMkQAAAAAAAAAAAAAMkQAAAAAAAAyhAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAwxAAAAAAAADDEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					13,
-					1,
-					"insert",
-					{
-						"characters": " ()"
-					},
-					"AwAAANgQAAAAAAAA2RAAAAAAAAAAAAAA2RAAAAAAAADaEAAAAAAAAAAAAADaEAAAAAAAANsQAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAA2BAAAAAAAADYEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					17,
-					1,
-					"insert",
-					{
-						"characters": ":"
-					},
-					"AQAAAMoQAAAAAAAAyxAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAyhAAAAAAAADKEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					18,
-					1,
-					"insert",
-					{
-						"characters": " true"
-					},
-					"BQAAAMsQAAAAAAAAzBAAAAAAAAAAAAAAzBAAAAAAAADNEAAAAAAAAAAAAADNEAAAAAAAAM4QAAAAAAAAAAAAAM4QAAAAAAAAzxAAAAAAAAAAAAAAzxAAAAAAAADQEAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAyxAAAAAAAADLEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					21,
-					1,
-					"left_delete",
-					null,
-					"AQAAAMoQAAAAAAAAyhAAAAAAAAAGAAAAOiB0cnVl",
-					"AQAAAAAAAAABAAAAyhAAAAAAAADQEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					34,
-					1,
-					"insert",
-					{
-						"characters": ":"
-					},
-					"AQAAAMoQAAAAAAAAyxAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAyhAAAAAAAADKEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					35,
-					1,
-					"insert",
-					{
-						"characters": " true"
-					},
-					"BQAAAMsQAAAAAAAAzBAAAAAAAAAAAAAAzBAAAAAAAADNEAAAAAAAAAAAAADNEAAAAAAAAM4QAAAAAAAAAAAAAM4QAAAAAAAAzxAAAAAAAAAAAAAAzxAAAAAAAADQEAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAyxAAAAAAAADLEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					48,
-					1,
-					"insert",
-					{
-						"characters": "\n"
-					},
-					"AQAAAOMQAAAAAAAA7BAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAA4xAAAAAAAADjEAAAAAAAAAAAAAAAAPC/"
-				],
 				[
 					49,
 					1,
-					"paste",
-					null,
-					"AQAAAOwQAAAAAAAAKBEAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAA7BAAAAAAAADsEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					58,
-					1,
 					"insert",
 					{
-						"characters": "false"
+						"characters": "a"
 					},
-					"BQAAABERAAAAAAAAEhEAAAAAAAAEAAAAdHJ1ZRIRAAAAAAAAExEAAAAAAAAAAAAAExEAAAAAAAAUEQAAAAAAAAAAAAAUEQAAAAAAABURAAAAAAAAAAAAABURAAAAAAAAFhEAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAFREAAAAAAAAREQAAAAAAAAAAAAAAAPC/"
+					"AQAAAFwKAAAAAAAAXQoAAAAAAAAEAAAAdHJ1ZQ",
+					"AQAAAAAAAAABAAAAXAoAAAAAAABgCgAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					64,
+					50,
 					1,
 					"left_delete",
 					null,
-					"AQAAAOMQAAAAAAAA4xAAAAAAAABGAAAACiAgICAgICAgRXZlbnRQYXlsb2FkOjpGbGFnQ3JlYXRlZCB7IGVuYWJsZWQ6IGZhbHNlIH0gPT4gIkNyZWF0ZWQgKCkiLA",
-					"AQAAAAAAAAABAAAAKREAAAAAAADjEAAAAAAAAP///////+9/"
+					"AQAAAFwKAAAAAAAAXAoAAAAAAAABAAAAYQ",
+					"AQAAAAAAAAABAAAAXQoAAAAAAABdCgAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					66,
-					3,
-					"left_delete",
-					null,
-					"AwAAAOAQAAAAAAAA4BAAAAAAAAABAAAAKd8QAAAAAAAA3xAAAAAAAAABAAAAKN4QAAAAAAAA3hAAAAAAAAABAAAAIA",
-					"AQAAAAAAAAABAAAA4RAAAAAAAADhEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					71,
-					1,
-					"left_delete",
-					null,
-					"AQAAAMMQAAAAAAAAwxAAAAAAAAANAAAAZW5hYmxlZDogdHJ1ZQ",
-					"AQAAAAAAAAABAAAA0BAAAAAAAADDEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					73,
-					1,
-					"left_delete",
-					null,
-					"AQAAAMIQAAAAAAAAwhAAAAAAAAABAAAAIA",
-					"AQAAAAAAAAABAAAAwxAAAAAAAADDEAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					74,
+					51,
 					1,
 					"insert",
 					{
-						"characters": " .."
+						"characters": "fa"
 					},
-					"AwAAAMIQAAAAAAAAwxAAAAAAAAAAAAAAwxAAAAAAAADEEAAAAAAAAAAAAADEEAAAAAAAAMUQAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAwhAAAAAAAADCEAAAAAAAAAAAAAAAAPC/"
+					"AgAAAFwKAAAAAAAAXQoAAAAAAAAAAAAAXQoAAAAAAABeCgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXAoAAAAAAABcCgAAAAAAAAAAAAAAAPC/"
 				],
 				[
-					116,
-					1,
-					"left_delete",
-					null,
-					"AQAAABYIAAAAAAAAFggAAAAAAAAOAAAARmxhZ1ZpZXc6OmZyb20",
-					"AQAAAAAAAAABAAAAFggAAAAAAAAkCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					117,
-					1,
-					"insert",
-					{
-						"characters": "|f|"
-					},
-					"AwAAABYIAAAAAAAAFwgAAAAAAAAAAAAAFwgAAAAAAAAYCAAAAAAAAAAAAAAYCAAAAAAAABkIAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAFggAAAAAAAAWCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					118,
-					1,
-					"insert",
-					{
-						"characters": " "
-					},
-					"AQAAABkIAAAAAAAAGggAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAGQgAAAAAAAAZCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					119,
-					1,
-					"paste",
-					null,
-					"AQAAABoIAAAAAAAA2wgAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAGggAAAAAAAAaCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					125,
-					1,
-					"insert",
-					{
-						"characters": "Fla"
-					},
-					"AwAAABoIAAAAAAAAGwgAAAAAAAAEAAAAU2VsZhsIAAAAAAAAHAgAAAAAAAAAAAAAHAgAAAAAAAAdCAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAHggAAAAAAAAaCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					128,
+					52,
 					1,
 					"insert_completion",
 					{
-						"completion": "lsp_select_completion {\"index\":1,\"session_name\":\"LSP-rust-analyzer\"}",
+						"completion": "lsp_select_completion {\"index\":148,\"session_name\":\"LSP-rust-analyzer\"}",
 						"format": "command",
 						"keep_prefix": true,
 						"must_insert": false,
 						"query_change_id":
 						[
-							92,
-							125,
-							3
+							36,
+							51,
+							1
 						],
-						"trigger": "FlagView"
+						"trigger": "false"
 					},
-					"AgAAABoIAAAAAAAAGggAAAAAAAADAAAARmxhGggAAAAAAAAiCAAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAHQgAAAAAAAAdCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					137,
-					1,
-					"insert",
-					{
-						"characters": "f"
-					},
-					"AQAAADYIAAAAAAAANwgAAAAAAAAEAAAAZmxhZw",
-					"AQAAAAAAAAABAAAANggAAAAAAAA6CAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					142,
-					1,
-					"insert",
-					{
-						"characters": "f"
-					},
-					"AQAAAF8IAAAAAAAAYAgAAAAAAAAEAAAAZmxhZw",
-					"AQAAAAAAAAABAAAAXwgAAAAAAABjCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					147,
-					1,
-					"insert",
-					{
-						"characters": "f"
-					},
-					"AQAAAIUIAAAAAAAAhggAAAAAAAAEAAAAZmxhZw",
-					"AQAAAAAAAAABAAAAhQgAAAAAAACJCAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					151,
-					1,
-					"insert",
-					{
-						"characters": "f"
-					},
-					"AQAAALkIAAAAAAAAuggAAAAAAAAEAAAAZmxhZw",
-					"AQAAAAAAAAABAAAAvQgAAAAAAAC5CAAAAAAAAAAAAAAAAPC/"
-				],
-				[
-					156,
-					1,
-					"left_delete",
-					null,
-					"AQAAAOEEAAAAAAAA4QQAAAAAAAAWAQAACgppbXBsIEZyb208JkZsYWc+IGZvciBGbGFnVmlldyB7CiAgICBmbiBmcm9tKGZsYWc6ICZGbGFnKSAtPiBTZWxmIHsKICAgICAgICBTZWxmIHsKICAgICAgICAgICAga2V5OiBmbGFnLmtleSgpLnRvX293bmVkKCksCiAgICAgICAgICAgIGVuYWJsZWQ6IGZsYWcuaXNfZW5hYmxlZCgpLAogICAgICAgICAgICBhcmNoaXZlZDogZmxhZy5pc19hcmNoaXZlZCgpLAogICAgICAgICAgICB1cGRhdGVkX2F0OiBmb3JtYXRfdXRjKGZsYWcudXBkYXRlZF9hdCgpKSwKICAgICAgICB9CiAgICB9Cn0",
-					"AQAAAAAAAAABAAAA9wUAAAAAAADhBAAAAAAAAAAAAAAAACBA"
-				],
-				[
-					194,
-					1,
-					"lsp_apply_text_document_edit",
-					{
-						"edits":
-						[
-							{
-								"newText": "audit_flag",
-								"range":
-								{
-									"end":
-									{
-										"character": 57,
-										"line": 24
-									},
-									"start":
-									{
-										"character": 47,
-										"line": 24
-									}
-								}
-							},
-							{
-								"newText": "audit_flag",
-								"range":
-								{
-									"end":
-									{
-										"character": 19,
-										"line": 141
-									},
-									"start":
-									{
-										"character": 9,
-										"line": 141
-									}
-								}
-							}
-						],
-						"label": null
-					},
-					"AgAAABEOAAAAAAAAGw4AAAAAAAAKAAAAYXVkaXRfcGFnZf0CAAAAAAAABwMAAAAAAAAKAAAAYXVkaXRfcGFnZQ",
-					"AQAAAAAAAAABAAAAAwMAAAAAAAADAwAAAAAAAAAAAAAAAPC/"
+					"AwAAAF0KAAAAAAAAXQoAAAAAAAABAAAAYVwKAAAAAAAAXAoAAAAAAAABAAAAZlwKAAAAAAAAYQoAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXgoAAAAAAABeCgAAAAAAAAAAAAAAAPC/"
 				]
 			]
 		}
@@ -877,6 +590,18 @@
 		"selected_items":
 		[
 			[
+				"symbol",
+				"LSP: Goto Symbol"
+			],
+			[
+				"symbo",
+				"LSP: Goto Symbol"
+			],
+			[
+				"inde",
+				"Indentation: Reindent Lines"
+			],
+			[
 				"inden",
 				"Indentation: Reindent Lines"
 			],
@@ -899,10 +624,6 @@
 			[
 				"upp",
 				"Convert Case: Upper Case"
-			],
-			[
-				"inde",
-				"Indentation: Reindent Lines"
 			],
 			[
 				"rust",
@@ -937,12 +658,23 @@
 	},
 	"expanded_folders":
 	[
-		"/home/ljubchyk/dev/FlagEngine",
-		"/home/ljubchyk/dev/FlagEngine/src",
-		"/home/ljubchyk/dev/FlagEngine/templates"
+		"/home/ljubchyk/flagengine",
+		"/home/ljubchyk/flagengine/crates",
+		"/home/ljubchyk/flagengine/crates/evaluator",
+		"/home/ljubchyk/flagengine/crates/evaluator/src",
+		"/home/ljubchyk/flagengine/crates/server",
+		"/home/ljubchyk/flagengine/crates/server/src"
 	],
 	"file_history":
 	[
+		"/home/ljubchyk/flagengine/crates/evaluator/src/lib.rs",
+		"/home/ljubchyk/flagengine/crates/evaluator/Cargo.toml",
+		"/home/ljubchyk/flagengine/crates/server/Cargo.toml",
+		"/home/ljubchyk/flagengine/Cargo.toml",
+		"/home/ljubchyk/flagengine/crates/server/src/domain.rs",
+		"/home/ljubchyk/flagengine/crates/server/src/db.rs",
+		"/home/ljubchyk/flagengine/src/audit_repo.rs",
+		"/home/ljubchyk/flagengine/src/admin.rs",
 		"/home/ljubchyk/dev/FlagEngine/src/db.rs",
 		"/home/ljubchyk/dev/FlagEngine/src/admin.rs",
 		"/home/ljubchyk/dev/FlagEngine/src/outbox_repo.rs",
@@ -1017,6 +749,7 @@
 		"case_sensitive": false,
 		"find_history":
 		[
+			"enum",
 			"FlagView",
 			"desc",
 			"action",
@@ -1106,70 +839,20 @@
 			[
 				{
 					"buffer": 0,
-					"file": "src/audit_repo.rs",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 9543,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								9542,
-								9542
-							]
-						],
-						"settings":
-						{
-							"auto_complete_triggers":
-							[
-								{
-									"characters": "<",
-									"selector": "text.html, text.xml"
-								},
-								{
-									"rhs_empty": true,
-									"selector": "punctuation.accessor"
-								},
-								{
-									"characters": ":.'(",
-									"selector": "meta.tag, source - comment - string.quoted.double.block - string.quoted.single.block - string.unquoted.heredoc",
-									"server": "LSP-rust-analyzer"
-								}
-							],
-							"lsp_active": true,
-							"lsp_uri": "file:///home/ljubchyk/dev/FlagEngine/src/audit_repo.rs",
-							"show_definitions": false,
-							"syntax": "Packages/Rust/Rust.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": true
-						},
-						"translation.x": 0.0,
-						"translation.y": 1.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 1,
-					"stack_multiselect": false,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
-					"file": "src/admin.rs",
+					"file": "crates/server/src/domain.rs",
 					"selected": true,
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 4746,
+						"buffer_size": 5133,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1346,
-								1346
+								2657,
+								2657
 							]
 						],
 						"settings":
@@ -1191,14 +874,14 @@
 								}
 							],
 							"lsp_active": true,
-							"lsp_uri": "file:///home/ljubchyk/dev/FlagEngine/src/admin.rs",
+							"lsp_uri": "file:///home/ljubchyk/flagengine/crates/server/src/domain.rs",
 							"show_definitions": false,
 							"syntax": "Packages/Rust/Rust.sublime-syntax",
 							"tab_size": 4,
 							"translate_tabs_to_spaces": true
 						},
 						"translation.x": 0.0,
-						"translation.y": 224.0,
+						"translation.y": 1324.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
@@ -1246,6 +929,13 @@
 		[
 		]
 	},
+	"output.LSP Messages":
+	{
+		"height": 124.0,
+		"history":
+		[
+		]
+	},
 	"output.diagnostics":
 	{
 		"height": 0.0,
@@ -1287,6 +977,18 @@
 		"last_filter": "",
 		"selected_items":
 		[
+			[
+				"lib.rs",
+				"crates/evaluator/src/lib.rs"
+			],
+			[
+				"domani",
+				"crates/server/src/domain.rs"
+			],
+			[
+				"doma",
+				"crates/server/src/domain.rs"
+			],
 			[
 				"env",
 				".env"

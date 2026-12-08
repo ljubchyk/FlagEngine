@@ -26,6 +26,9 @@ pub fn init(db_path: &str) -> Result<Connection> {
         "CREATE TABLE IF NOT EXISTS flags (
              key TEXT PRIMARY KEY,
              status TEXT NOT NULL CHECK (status IN ('enabled', 'disabled', 'archived')),
+             kind          TEXT NOT NULL DEFAULT 'bool',
+             rules         TEXT NOT NULL DEFAULT '[]',
+             default_value TEXT NOT NULL DEFAULT 'false',
              updated_at INTEGER NOT NULL
          ) WITHOUT ROWID;
 

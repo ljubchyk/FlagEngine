@@ -24,7 +24,7 @@ pub enum FlagFilter {
     All,
 }
 
-fn raw_to_flag(row: &Row) -> Result<Flag> {
+fn row_to_flag(row: &Row) -> Result<Flag> {
     Ok(Flag::restore(
         row.get(0)?,
         row.get(1)?,
@@ -70,7 +70,7 @@ pub fn update(tx: &Transaction, flag: &Flag) -> Result<()> {
 
 pub fn find(conn: &Connection, key: &str) -> Result<Option<Flag>> {
     conn.prepare_cached("SELECT key, status, updated_at FROM flags WHERE key = ?1")?
-        .query_row(params![key], raw_to_flag)
+        .query_row(params![key], row_to_flag)
         .optional()
 }
 
@@ -85,6 +85,6 @@ pub fn find_all(conn: &Connection, filter: FlagFilter) -> Result<Vec<Flag>> {
         where_closure
     );
     conn.prepare_cached(&sql)?
-        .query_map([], raw_to_flag)?
+        .query_map([], row_to_flag)?
         .collect()
 }
