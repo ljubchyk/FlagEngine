@@ -1,6 +1,7 @@
-use crate::{app_error::AppError, domain::{Flag, FlagStatus}};
+use crate::{app_error::AppError, db::Json, domain::{Flag, FlagStatus}};
+use evaluator::{Rule, Value};
 use rusqlite::{
-    Connection, Error::SqliteFailure, OptionalExtension, Result, Row, ToSql, Transaction, params, types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef},
+    Connection, Error::SqliteFailure, OptionalExtension, Result, Row, ToSql, Transaction, params, types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef}
 };
 
 impl ToSql for FlagStatus {
@@ -25,21 +26,28 @@ pub enum FlagFilter {
 }
 
 fn row_to_flag(row: &Row) -> Result<Flag> {
+    let Json(rules): Json<Vec<Rule>> = row.get(3)?;
+    let Json(default): Json<Value> = row.get(4)?;
+
     Ok(Flag::restore(
         row.get(0)?,
         row.get(1)?,
         row.get(2)?,
+        rules,
+        default,
     ))
 }
 
 pub fn insert(tx: &Transaction, flag: &Flag) -> Result<(), AppError> {
     tx.execute(
-        "INSERT INTO flags (key, status, updated_at)
-             VALUES (?1, ?2, ?3)",
+        "INSERT INTO flags (key, status, updated_at, rules, default_value)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
         params![
             flag.key(),
             flag.status(),
-            flag.updated_at()
+            flag.updated_at(),
+            Json(flag.rules()),
+            Json(flag.default())
         ],
     )
     .map_err(|err| {
@@ -57,11 +65,13 @@ pub fn insert(tx: &Transaction, flag: &Flag) -> Result<(), AppError> {
 
 pub fn update(tx: &Transaction, flag: &Flag) -> Result<()> {
     tx.execute(
-        "UPDATE flags SET status = ?2, updated_at = ?3 WHERE key = ?1",
+        "UPDATE flags SET status = ?2, updated_at = ?3, rules = ?4, default_value = ?5 WHERE key = ?1",
         params![
             flag.key(),
             flag.status(),
-            flag.updated_at()
+            flag.updated_at(),
+            Json(flag.rules()),
+            Json(flag.default())
         ],
     )?;
 
@@ -69,7 +79,7 @@ pub fn update(tx: &Transaction, flag: &Flag) -> Result<()> {
 }
 
 pub fn find(conn: &Connection, key: &str) -> Result<Option<Flag>> {
-    conn.prepare_cached("SELECT key, status, updated_at FROM flags WHERE key = ?1")?
+    conn.prepare_cached("SELECT key, status, updated_at, rules, default_value FROM flags WHERE key = ?1")?
         .query_row(params![key], row_to_flag)
         .optional()
 }
@@ -81,7 +91,7 @@ pub fn find_all(conn: &Connection, filter: FlagFilter) -> Result<Vec<Flag>> {
         FlagFilter::All => "",
     };
     let sql = format!(
-        "SELECT key, status, updated_at FROM flags{} ORDER BY key",
+        "SELECT key, status, updated_at, rules, default_value FROM flags{} ORDER BY key",
         where_closure
     );
     conn.prepare_cached(&sql)?

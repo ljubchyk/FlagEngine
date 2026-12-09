@@ -4,6 +4,22 @@
 		"selected_items":
 		[
 			[
+				"to",
+				"todo!(…)"
+			],
+			[
+				"de",
+				"Deserialize"
+			],
+			[
+				"from",
+				"from_str(…)"
+			],
+			[
+				"ser",
+				"serde_json::"
+			],
+			[
 				"Vec",
 				"vec![…]"
 			],
@@ -78,10 +94,6 @@
 			[
 				"it",
 				"iter"
-			],
-			[
-				"from",
-				"format_utc"
 			],
 			[
 				"en",
@@ -160,10 +172,6 @@
 				"RepoError(use crate::repo_error::RepoError)"
 			],
 			[
-				"ser",
-				"ServiceError::Database()"
-			],
-			[
 				"map",
 				"map_err(…)"
 			],
@@ -202,10 +210,6 @@
 			[
 				"a",
 				"admin_key"
-			],
-			[
-				"de",
-				"Deserialize"
 			],
 			[
 				"too",
@@ -401,63 +405,1060 @@
 	[
 		{
 			"file": "crates/server/src/domain.rs",
-			"file_size": 5133,
-			"file_write_time": 134412421606080076,
+			"file_size": 5176,
+			"file_write_time": 134413232943920566,
+			"redo_stack":
+			[
+				[
+					73,
+					1,
+					"paste_and_indent",
+					null,
+					"AQAAANMQAAAAAAAA0xAAAAAAAAA6AAAACiAgICAgICAgICAgIHJ1bGVzOiBWZWM8UnVsZT4sCiAgICAgICAgICAgIGRlZmF1bHQ6IFZhbHVlLA",
+					"AQAAAAAAAAABAAAADREAAAAAAAANEQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					72,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAMcQAAAAAAAAxxAAAAAAAAAMAAAAICAgICAgICAgICAgxhAAAAAAAADGEAAAAAAAAAEAAAAK",
+					"AQAAAAAAAAABAAAA0xAAAAAAAADTEAAAAAAAAAAAAAAAAPC/"
+				]
+			],
 			"settings":
 			{
-				"buffer_size": 5133,
+				"buffer_size": 5176,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			},
 			"undo_stack":
 			[
 				[
-					49,
+					23,
+					1,
+					"paste",
+					null,
+					"AQAAAGgQAAAAAAAAkhAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAaBAAAAAAAABoEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					24,
+					1,
+					"left_delete",
+					null,
+					"AQAAAJEQAAAAAAAAkRAAAAAAAAABAAAALA",
+					"AQAAAAAAAAABAAAAkhAAAAAAAACSEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					29,
 					1,
 					"insert",
 					{
-						"characters": "a"
+						"characters": "б"
 					},
-					"AQAAAFwKAAAAAAAAXQoAAAAAAAAEAAAAdHJ1ZQ",
-					"AQAAAAAAAAABAAAAXAoAAAAAAABgCgAAAAAAAAAAAAAAAPC/"
+					"AQAAAGgQAAAAAAAAaRAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAaBAAAAAAAABoEAAAAAAAAP///////+9/"
+				],
+				[
+					30,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGgQAAAAAAAAaBAAAAAAAAACAAAA0LE",
+					"AQAAAAAAAAABAAAAaRAAAAAAAABpEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					31,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAGgQAAAAAAAAaRAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAaBAAAAAAAABoEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					34,
+					2,
+					"left_delete",
+					null,
+					"AgAAAGoQAAAAAAAAahAAAAAAAAAEAAAAICAgIGkQAAAAAAAAaRAAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAAbhAAAAAAAABuEAAAAAAAAAAAAAAAAEBA"
+				],
+				[
+					35,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAGkQAAAAAAAAahAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAaRAAAAAAAABpEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					38,
+					2,
+					"left_delete",
+					null,
+					"AgAAAHwQAAAAAAAAfBAAAAAAAAAEAAAAICAgIHsQAAAAAAAAexAAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAAgBAAAAAAAACAEAAAAAAAAAAAAAAAAEBA"
+				],
+				[
+					39,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAAHsQAAAAAAAAfBAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAexAAAAAAAAB7EAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					46,
+					2,
+					"left_delete",
+					null,
+					"AgAAAKcQAAAAAAAApxAAAAAAAAAPAAAAICAgICAgICB0b2RvISgpphAAAAAAAACmEAAAAAAAAAEAAAAK",
+					"AQAAAAAAAAABAAAAthAAAAAAAACnEAAAAAAAAAAAAAAAAAAA"
 				],
 				[
 					50,
 					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"BQAAAAcRAAAAAAAABxEAAAAAAAADAAAALy8g7BAAAAAAAADsEAAAAAAAAAMAAAAvLyDVEAAAAAAAANUQAAAAAAAAAwAAAC8vIMEQAAAAAAAAwRAAAAAAAAADAAAALy8grxAAAAAAAACvEAAAAAAAAAMAAAAvLyA",
+					"AQAAAAAAAAABAAAAuBAAAAAAAAALEQAAAAAAAAAAAAAAwI1A"
+				],
+				[
+					57,
+					1,
+					"insert",
+					{
+						"characters": "\nru"
+					},
+					"BAAAANoQAAAAAAAA2xAAAAAAAAAAAAAA2xAAAAAAAADnEAAAAAAAAAAAAADnEAAAAAAAAOgQAAAAAAAAAAAAAOgQAAAAAAAA6RAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2hAAAAAAAADaEAAAAAAAAP///////+9/"
+				],
+				[
+					58,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":0,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							43,
+							57,
+							4
+						],
+						"trigger": "rules"
+					},
+					"AgAAAOcQAAAAAAAA5xAAAAAAAAACAAAAcnXnEAAAAAAAAOwQAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA6RAAAAAAAADpEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					59,
+					1,
+					"insert",
+					{
+						"characters": "m"
+					},
+					"AQAAAOwQAAAAAAAA7RAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7BAAAAAAAADsEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					60,
+					1,
+					"insert",
+					{
+						"characters": "\nde"
+					},
+					"BAAAAO0QAAAAAAAA7hAAAAAAAAAAAAAA7hAAAAAAAAD6EAAAAAAAAAAAAAD6EAAAAAAAAPsQAAAAAAAAAAAAAPsQAAAAAAAA/BAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7RAAAAAAAADtEAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					61,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":1,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							46,
+							60,
+							4
+						],
+						"trigger": "default"
+					},
+					"AgAAAPoQAAAAAAAA+hAAAAAAAAACAAAAZGX6EAAAAAAAAAERAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/BAAAAAAAAD8EAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					62,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAAERAAAAAAAAAhEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAREAAAAAAAABEQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					65,
+					1,
 					"left_delete",
 					null,
-					"AQAAAFwKAAAAAAAAXAoAAAAAAAABAAAAYQ",
-					"AQAAAAAAAAABAAAAXQoAAAAAAABdCgAAAAAAAAAAAAAAAPC/"
+					"AQAAAOwQAAAAAAAA7BAAAAAAAAABAAAAbQ",
+					"AQAAAAAAAAABAAAA7RAAAAAAAADtEAAAAAAAAAAAAAAAAGRA"
+				],
+				[
+					66,
+					1,
+					"insert",
+					{
+						"characters": ","
+					},
+					"AQAAAOwQAAAAAAAA7RAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7BAAAAAAAADsEAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"contents": "use crate::{app_error::AppError, domain::{Flag, FlagStatus}};\nuse evaluator::Rule;\nuse rusqlite::{\n    Connection, Error::SqliteFailure, OptionalExtension, Result, Row, ToSql, Transaction, params, types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef}\n};\n\nimpl ToSql for FlagStatus {\n    fn to_sql(&self) -> Result<ToSqlOutput<'_>> {\n        Ok(ToSqlOutput::from(self.as_str()))\n    }\n}\n\nimpl FromSql for FlagStatus {\n    fn column_result(value: ValueRef<'_>) -> FromSqlResult<Self> {\n        let s = value.as_str()?;\n        FlagStatus::try_from(s).map_err(|err| FromSqlError::Other(err.into()))\n    }\n}\n\n#[derive(Default)]\npub enum FlagFilter {\n    #[default]\n    Active,\n    Archived,\n    All,\n}\n\nfn row_to_flag(row: &Row) -> Result<Flag> {\n    rusqlite::types::\n    todo!()\n    // let Json(rules) = row.get(2)?;\n\n    // Ok(Flag::restore(\n    //     row.get(0)?,\n    //     row.get(1)?,\n    //     row.get(2)?,\n    //     row.get(3)?,\n    //     row.get(4)?,\n    // ))\n}\n\npub fn insert(tx: &Transaction, flag: &Flag) -> Result<(), AppError> {\n    tx.execute(\n        \"INSERT INTO flags (key, status, updated_at)\n             VALUES (?1, ?2, ?3)\",\n        params![\n            flag.key(),\n            flag.status(),\n            flag.updated_at()\n        ],\n    )\n    .map_err(|err| {\n        if let SqliteFailure(inner, _) = err\n            && inner.code == rusqlite::ErrorCode::ConstraintViolation\n        {\n            return AppError::DuplicateKey(flag.key().to_owned());\n        }\n\n        AppError::Database(err)\n    })?;\n\n    Ok(())\n}\n\npub fn update(tx: &Transaction, flag: &Flag) -> Result<()> {\n    tx.execute(\n        \"UPDATE flags SET status = ?2, updated_at = ?3 WHERE key = ?1\",\n        params![\n            flag.key(),\n            flag.status(),\n            flag.updated_at()\n        ],\n    )?;\n\n    Ok(())\n}\n\npub fn find(conn: &Connection, key: &str) -> Result<Option<Flag>> {\n    conn.prepare_cached(\"SELECT key, status, updated_at FROM flags WHERE key = ?1\")?\n        .query_row(params![key], row_to_flag)\n        .optional()\n}\n\npub fn find_all(conn: &Connection, filter: FlagFilter) -> Result<Vec<Flag>> {\n    let where_closure = match filter {\n        FlagFilter::Active => \" WHERE status <> 'archived'\",\n        FlagFilter::Archived => \" WHERE status = 'archived'\",\n        FlagFilter::All => \"\",\n    };\n    let sql = format!(\n        \"SELECT key, status, updated_at FROM flags{} ORDER BY key\",\n        where_closure\n    );\n    conn.prepare_cached(&sql)?\n        .query_map([], row_to_flag)?\n        .collect()\n}",
+			"file": "crates/server/src/flag_repo.rs",
+			"file_size": 2550,
+			"file_write_time": 134413242759880984,
+			"settings":
+			{
+				"buffer_size": 2547,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					11,
+					1,
+					"paste",
+					null,
+					"AQAAADYDAAAAAAAAYAMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAANgMAAAAAAAA2AwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					15,
+					1,
+					"left_delete",
+					null,
+					"AQAAAEcDAAAAAAAARwMAAAAAAAABAAAAMQ",
+					"AQAAAAAAAAABAAAASAMAAAAAAABIAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					16,
+					1,
+					"insert",
+					{
+						"characters": "3"
+					},
+					"AQAAAEcDAAAAAAAASAMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARwMAAAAAAABHAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					18,
+					1,
+					"left_delete",
+					null,
+					"AQAAAFwDAAAAAAAAXAMAAAAAAAABAAAAMg",
+					"AQAAAAAAAAABAAAAXQMAAAAAAABdAwAAAAAAAAAAAAAAAGFA"
+				],
+				[
+					19,
+					1,
+					"insert",
+					{
+						"characters": "4"
+					},
+					"AQAAAFwDAAAAAAAAXQMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAXAMAAAAAAABcAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					41,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AgAAAFYCAAAAAAAAVwIAAAAAAAAAAAAAVwIAAAAAAABYAgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAVgIAAAAAAABWAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					42,
+					1,
+					"paste",
+					null,
+					"AQAAAFgCAAAAAAAAMAMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAWAIAAAAAAABYAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					46,
+					1,
+					"insert",
+					{
+						"characters": "Му"
+					},
+					"AgAAAGkCAAAAAAAAagIAAAAAAAAKAAAARmxhZ1N0YXR1c2oCAAAAAAAAawIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcwIAAAAAAABpAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					47,
+					2,
+					"left_delete",
+					null,
+					"AgAAAGoCAAAAAAAAagIAAAAAAAACAAAA0YNpAgAAAAAAAGkCAAAAAAAAAgAAANCc",
+					"AQAAAAAAAAABAAAAawIAAAAAAABrAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					48,
+					1,
+					"insert",
+					{
+						"characters": "Vec"
+					},
+					"AwAAAGkCAAAAAAAAagIAAAAAAAAAAAAAagIAAAAAAABrAgAAAAAAAAAAAABrAgAAAAAAAGwCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAaQIAAAAAAABpAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					49,
+					1,
+					"insert",
+					{
+						"characters": "<>"
+					},
+					"AgAAAGwCAAAAAAAAbQIAAAAAAAAAAAAAbQIAAAAAAABuAgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbAIAAAAAAABsAgAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					51,
 					1,
 					"insert",
 					{
-						"characters": "fa"
+						"characters": "Rule"
 					},
-					"AgAAAFwKAAAAAAAAXQoAAAAAAAAAAAAAXQoAAAAAAABeCgAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAXAoAAAAAAABcCgAAAAAAAAAAAAAAAPC/"
+					"BAAAAG0CAAAAAAAAbgIAAAAAAAAAAAAAbgIAAAAAAABvAgAAAAAAAAAAAABvAgAAAAAAAHACAAAAAAAAAAAAAHACAAAAAAAAcQIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAbQIAAAAAAABtAgAAAAAAAAAAAAAAAPC/"
 				],
 				[
 					52,
 					1,
 					"insert_completion",
 					{
-						"completion": "lsp_select_completion {\"index\":148,\"session_name\":\"LSP-rust-analyzer\"}",
+						"completion": "lsp_select_completion {\"index\":137,\"session_name\":\"LSP-rust-analyzer\"}",
 						"format": "command",
 						"keep_prefix": true,
 						"must_insert": false,
 						"query_change_id":
 						[
-							36,
+							37,
 							51,
+							4
+						],
+						"trigger": "Rule(use evaluator::Rule)"
+					},
+					"AgAAAG0CAAAAAAAAbQIAAAAAAAAEAAAAUnVsZW0CAAAAAAAAcQIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcQIAAAAAAABxAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					53,
+					1,
+					"lsp_apply_text_document_edit",
+					{
+						"edits":
+						[
+							{
+								"newText": "use evaluator::Rule;\n",
+								"range":
+								{
+									"end":
+									{
+										"character": 0,
+										"line": 1
+									},
+									"start":
+									{
+										"character": 0,
+										"line": 1
+									}
+								}
+							}
+						],
+						"label": null
+					},
+					"AQAAAD4AAAAAAAAAUwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAcQIAAAAAAABxAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					67,
+					1,
+					"insert",
+					{
+						"characters": "\nser"
+					},
+					"BQAAAO0CAAAAAAAA7gIAAAAAAAAAAAAA7gIAAAAAAAD2AgAAAAAAAAAAAAD2AgAAAAAAAPcCAAAAAAAAAAAAAPcCAAAAAAAA+AIAAAAAAAAAAAAA+AIAAAAAAAD5AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA7QIAAAAAAADtAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					69,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":40,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							44,
+							67,
+							5
+						],
+						"trigger": "serde_json::"
+					},
+					"AgAAAPYCAAAAAAAA9gIAAAAAAAADAAAAc2Vy9gIAAAAAAAACAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+QIAAAAAAAD5AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					70,
+					1,
+					"insert",
+					{
+						"characters": "from"
+					},
+					"BAAAAAIDAAAAAAAAAwMAAAAAAAAAAAAAAwMAAAAAAAAEAwAAAAAAAAAAAAAEAwAAAAAAAAUDAAAAAAAAAAAAAAUDAAAAAAAABgMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAgMAAAAAAAACAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					73,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":12,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							46,
+							70,
+							4
+						],
+						"trigger": "from_str(…)"
+					},
+					"AgAAAAIDAAAAAAAAAgMAAAAAAAAEAAAAZnJvbQIDAAAAAAAADQMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABgMAAAAAAAAGAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					76,
+					1,
+					"insert",
+					{
+						"characters": "des"
+					},
+					"AwAAAAIDAAAAAAAAAwMAAAAAAAALAAAAZnJvbV9zdHIocykDAwAAAAAAAAQDAAAAAAAAAAAAAAQDAAAAAAAABQMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADQMAAAAAAAACAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					77,
+					3,
+					"left_delete",
+					null,
+					"AwAAAAQDAAAAAAAABAMAAAAAAAABAAAAcwMDAAAAAAAAAwMAAAAAAAABAAAAZQIDAAAAAAAAAgMAAAAAAAABAAAAZA",
+					"AQAAAAAAAAABAAAABQMAAAAAAAAFAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					80,
+					1,
+					"insert",
+					{
+						"characters": "::de"
+					},
+					"BAAAAPsCAAAAAAAA/AIAAAAAAAAHAAAAX2pzb246OvwCAAAAAAAA/QIAAAAAAAAAAAAA/QIAAAAAAAD+AgAAAAAAAAAAAAD+AgAAAAAAAP8CAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAgMAAAAAAAD7AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					82,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":0,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							54,
+							80,
+							4
+						],
+						"trigger": "Deserialize"
+					},
+					"AgAAAP0CAAAAAAAA/QIAAAAAAAACAAAAZGX9AgAAAAAAAAgDAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/wIAAAAAAAD/AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					83,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAAgDAAAAAAAACgMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACAMAAAAAAAAIAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					86,
+					2,
+					"left_delete",
+					null,
+					"AgAAAO4CAAAAAAAA7gIAAAAAAAAcAAAAICAgICAgICBzZXJkZTo6RGVzZXJpYWxpemUoKe0CAAAAAAAA7QIAAAAAAAABAAAACg",
+					"AQAAAAAAAAABAAAACgMAAAAAAADuAgAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					94,
+					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"BgAAAEMDAAAAAAAARgMAAAAAAAAAAAAAPQMAAAAAAABAAwAAAAAAAAAAAADuAgAAAAAAAPECAAAAAAAAAAAAAM0CAAAAAAAA0AIAAAAAAAAAAAAAigIAAAAAAACNAgAAAAAAAAAAAABtAgAAAAAAAHACAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAARAMAAAAAAABtAgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					109,
+					1,
+					"left_delete",
+					null,
+					"AQAAAGsCAAAAAAAAawIAAAAAAADrAAAACgovLyBpbXBsIEZyb21TcWwgZm9yIFZlYzxSdWxlPiB7Ci8vICAgICBmbiBjb2x1bW5fcmVzdWx0KHZhbHVlOiBWYWx1ZVJlZjwnXz4pIC0+IEZyb21TcWxSZXN1bHQ8U2VsZj4gewovLyAgICAgICAgIGxldCBzID0gdmFsdWUuYXNfc3RyKCk/OwovLyAgICAgICAgIEZsYWdTdGF0dXM6OnRyeV9mcm9tKHMpLm1hcF9lcnIofGVycnwgRnJvbVNxbEVycm9yOjpPdGhlcihlcnIuaW50bygpKSkKLy8gICAgIH0KLy8gfQ",
+					"AQAAAAAAAAABAAAAVgMAAAAAAABrAgAAAAAAAAAAAAAAAFBA"
+				],
+				[
+					114,
+					1,
+					"insert",
+					{
+						"characters": "\nlet"
+					},
+					"BQAAAPYCAAAAAAAA9wIAAAAAAAAAAAAA9wIAAAAAAAD7AgAAAAAAAAAAAAD7AgAAAAAAAPwCAAAAAAAAAAAAAPwCAAAAAAAA/QIAAAAAAAAAAAAA/QIAAAAAAAD+AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9gIAAAAAAAD2AgAAAAAAAP///////+9/"
+				],
+				[
+					115,
+					1,
+					"insert",
+					{
+						"characters": " Json"
+					},
+					"BQAAAP4CAAAAAAAA/wIAAAAAAAAAAAAA/wIAAAAAAAAAAwAAAAAAAAAAAAAAAwAAAAAAAAEDAAAAAAAAAAAAAAEDAAAAAAAAAgMAAAAAAAAAAAAAAgMAAAAAAAADAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/gIAAAAAAAD+AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					116,
+					1,
+					"insert_snippet",
+					{
+						"contents": "($0)"
+					},
+					"AQAAAAMDAAAAAAAABQMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAwMAAAAAAAADAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					119,
+					1,
+					"insert",
+					{
+						"characters": "rules"
+					},
+					"BQAAAAQDAAAAAAAABQMAAAAAAAAAAAAABQMAAAAAAAAGAwAAAAAAAAAAAAAGAwAAAAAAAAcDAAAAAAAAAAAAAAcDAAAAAAAACAMAAAAAAAAAAAAACAMAAAAAAAAJAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABAMAAAAAAAAEAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					121,
+					1,
+					"insert",
+					{
+						"characters": " ="
+					},
+					"AgAAAAoDAAAAAAAACwMAAAAAAAAAAAAACwMAAAAAAAAMAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACgMAAAAAAAAKAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					122,
+					1,
+					"insert",
+					{
+						"characters": " row.et"
+					},
+					"BwAAAAwDAAAAAAAADQMAAAAAAAAAAAAADQMAAAAAAAAOAwAAAAAAAAAAAAAOAwAAAAAAAA8DAAAAAAAAAAAAAA8DAAAAAAAAEAMAAAAAAAAAAAAAEAMAAAAAAAARAwAAAAAAAAAAAAARAwAAAAAAABIDAAAAAAAAAAAAABIDAAAAAAAAEwMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAADAMAAAAAAAAMAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					123,
+					2,
+					"left_delete",
+					null,
+					"AgAAABIDAAAAAAAAEgMAAAAAAAABAAAAdBEDAAAAAAAAEQMAAAAAAAABAAAAZQ",
+					"AQAAAAAAAAABAAAAEwMAAAAAAAATAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					124,
+					1,
+					"insert",
+					{
+						"characters": "get"
+					},
+					"AwAAABEDAAAAAAAAEgMAAAAAAAAAAAAAEgMAAAAAAAATAwAAAAAAAAAAAAATAwAAAAAAABQDAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAEQMAAAAAAAARAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					125,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":1,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							85,
+							124,
+							3
+						],
+						"trigger": "get(…)"
+					},
+					"AgAAABEDAAAAAAAAEQMAAAAAAAADAAAAZ2V0EQMAAAAAAAAZAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFAMAAAAAAAAUAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					126,
+					1,
+					"insert",
+					{
+						"characters": "2"
+					},
+					"AQAAABUDAAAAAAAAFgMAAAAAAAADAAAAaWR4",
+					"AQAAAAAAAAABAAAAFQMAAAAAAAAYAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					128,
+					1,
+					"insert",
+					{
+						"characters": "?;"
+					},
+					"AgAAABcDAAAAAAAAGAMAAAAAAAAAAAAAGAMAAAAAAAAZAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAFwMAAAAAAAAXAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					129,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAABkDAAAAAAAAGgMAAAAAAAAAAAAAGgMAAAAAAAAeAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAGQMAAAAAAAAZAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					138,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AgAAAAoBAAAAAAAACwEAAAAAAAAAAAAAGwMAAAAAAAAbAwAAAAAAAAQAAAAgICAg",
+					"AQAAAAAAAAABAAAACgEAAAAAAAAKAQAAAAAAAP///////+9/"
+				],
+				[
+					139,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAoBAAAAAAAACgEAAAAAAAABAAAAIA",
+					"AQAAAAAAAAABAAAACwEAAAAAAAALAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					140,
+					1,
+					"insert",
+					{
+						"characters": " Json"
+					},
+					"BQAAAAoBAAAAAAAACwEAAAAAAAAAAAAACwEAAAAAAAAMAQAAAAAAAAAAAAAMAQAAAAAAAA0BAAAAAAAAAAAAAA0BAAAAAAAADgEAAAAAAAAAAAAADgEAAAAAAAAPAQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACgEAAAAAAAAKAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					152,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAkBAAAAAAAACQEAAAAAAAAGAAAALCBKc29u",
+					"AQAAAAAAAAABAAAADwEAAAAAAAAJAQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					168,
+					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"CAAAAJ0DAAAAAAAAoAMAAAAAAAAAAAAAiAMAAAAAAACLAwAAAAAAAAAAAABzAwAAAAAAAHYDAAAAAAAAAAAAAF4DAAAAAAAAYQMAAAAAAAAAAAAASQMAAAAAAABMAwAAAAAAAAAAAAA0AwAAAAAAADcDAAAAAAAAAAAAAB4DAAAAAAAAIQMAAAAAAAAAAAAA+gIAAAAAAAD9AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+gIAAAAAAACfAwAAAAAAAP///////+9/"
+				],
+				[
+					172,
+					1,
+					"insert",
+					{
+						"characters": "\nto"
+					},
+					"BAAAAPUCAAAAAAAA9gIAAAAAAAAAAAAA9gIAAAAAAAD6AgAAAAAAAAAAAAD6AgAAAAAAAPsCAAAAAAAAAAAAAPsCAAAAAAAA/AIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9QIAAAAAAAD1AgAAAAAAAP///////+9/"
+				],
+				[
+					174,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":139,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							118,
+							172,
+							4
+						],
+						"trigger": "todo!(…)"
+					},
+					"AgAAAPoCAAAAAAAA+gIAAAAAAAACAAAAdG/6AgAAAAAAAAEDAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/AIAAAAAAAD8AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					177,
+					1,
+					"insert",
+					{
+						"characters": "\nK"
+					},
+					"AwAAAPUCAAAAAAAA9gIAAAAAAAAAAAAA9gIAAAAAAAD6AgAAAAAAAAAAAAD6AgAAAAAAAPsCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9QIAAAAAAAD1AgAAAAAAAP///////+9/"
+				],
+				[
+					178,
+					1,
+					"left_delete",
+					null,
+					"AQAAAPoCAAAAAAAA+gIAAAAAAAABAAAASw",
+					"AQAAAAAAAAABAAAA+wIAAAAAAAD7AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					179,
+					1,
+					"insert",
+					{
+						"characters": "Json"
+					},
+					"BAAAAPoCAAAAAAAA+wIAAAAAAAAAAAAA+wIAAAAAAAD8AgAAAAAAAAAAAAD8AgAAAAAAAP0CAAAAAAAAAAAAAP0CAAAAAAAA/gIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA+gIAAAAAAAD6AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					181,
+					1,
+					"insert",
+					{
+						"characters": "rust"
+					},
+					"BAAAAPoCAAAAAAAA+wIAAAAAAAAEAAAASnNvbvsCAAAAAAAA/AIAAAAAAAAAAAAA/AIAAAAAAAD9AgAAAAAAAAAAAAD9AgAAAAAAAP4CAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/gIAAAAAAAD6AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					182,
+					1,
+					"left_delete",
+					null,
+					"AQAAAP0CAAAAAAAA/QIAAAAAAAABAAAAdA",
+					"AQAAAAAAAAABAAAA/gIAAAAAAAD+AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					183,
+					1,
+					"insert",
+					{
+						"characters": "q"
+					},
+					"AQAAAP0CAAAAAAAA/gIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/QIAAAAAAAD9AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					184,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":43,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							128,
+							183,
 							1
 						],
-						"trigger": "false"
+						"trigger": "rusqlite::"
 					},
-					"AwAAAF0KAAAAAAAAXQoAAAAAAAABAAAAYVwKAAAAAAAAXAoAAAAAAAABAAAAZlwKAAAAAAAAYQoAAAAAAAAAAAAA",
-					"AQAAAAAAAAABAAAAXgoAAAAAAABeCgAAAAAAAAAAAAAAAPC/"
+					"AgAAAPoCAAAAAAAA+gIAAAAAAAAEAAAAcnVzcfoCAAAAAAAABAMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/gIAAAAAAAD+AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					185,
+					1,
+					"insert",
+					{
+						"characters": "json"
+					},
+					"BAAAAAQDAAAAAAAABQMAAAAAAAAAAAAABQMAAAAAAAAGAwAAAAAAAAAAAAAGAwAAAAAAAAcDAAAAAAAAAAAAAAcDAAAAAAAACAMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABAMAAAAAAAAEAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					187,
+					2,
+					"left_delete",
+					null,
+					"AgAAAPYCAAAAAAAA9gIAAAAAAAASAAAAICAgIHJ1c3FsaXRlOjpqc29u9QIAAAAAAAD1AgAAAAAAAAEAAAAK",
+					"AQAAAAAAAAABAAAACAMAAAAAAAD2AgAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					189,
+					1,
+					"insert",
+					{
+						"characters": "\nrus"
+					},
+					"BQAAAPUCAAAAAAAA9gIAAAAAAAAAAAAA9gIAAAAAAAD6AgAAAAAAAAAAAAD6AgAAAAAAAPsCAAAAAAAAAAAAAPsCAAAAAAAA/AIAAAAAAAAAAAAA/AIAAAAAAAD9AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA9QIAAAAAAAD1AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					190,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":43,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							133,
+							189,
+							5
+						],
+						"trigger": "rusqlite::"
+					},
+					"AgAAAPoCAAAAAAAA+gIAAAAAAAADAAAAcnVz+gIAAAAAAAAEAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA/QIAAAAAAAD9AgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					191,
+					1,
+					"insert",
+					{
+						"characters": "ty"
+					},
+					"AgAAAAQDAAAAAAAABQMAAAAAAAAAAAAABQMAAAAAAAAGAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABAMAAAAAAAAEAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					192,
+					1,
+					"insert_completion",
+					{
+						"completion": "lsp_select_completion {\"index\":39,\"session_name\":\"LSP-rust-analyzer\"}",
+						"format": "command",
+						"keep_prefix": true,
+						"must_insert": false,
+						"query_change_id":
+						[
+							135,
+							191,
+							2
+						],
+						"trigger": "types::"
+					},
+					"AgAAAAQDAAAAAAAABAMAAAAAAAACAAAAdHkEAwAAAAAAAAsDAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAABgMAAAAAAAAGAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					234,
+					2,
+					"left_delete",
+					null,
+					"AgAAAAoDAAAAAAAACgMAAAAAAAABAAAAOgkDAAAAAAAACQMAAAAAAAABAAAAOg",
+					"AQAAAAAAAAABAAAACwMAAAAAAAALAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					235,
+					1,
+					"insert",
+					{
+						"characters": "::"
+					},
+					"AgAAAAkDAAAAAAAACgMAAAAAAAAAAAAACgMAAAAAAAALAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACQMAAAAAAAAJAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					236,
+					1,
+					"insert",
+					{
+						"characters": "j"
+					},
+					"AQAAAAsDAAAAAAAADAMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACwMAAAAAAAALAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					237,
+					2,
+					"left_delete",
+					null,
+					"AgAAAAsDAAAAAAAACwMAAAAAAAABAAAAagoDAAAAAAAACgMAAAAAAAABAAAAOg",
+					"AQAAAAAAAAABAAAADAMAAAAAAAAMAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					238,
+					1,
+					"insert",
+					{
+						"characters": "L"
+					},
+					"AQAAAAoDAAAAAAAACwMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACgMAAAAAAAAKAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					239,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAoDAAAAAAAACgMAAAAAAAABAAAATA",
+					"AQAAAAAAAAABAAAACwMAAAAAAAALAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					240,
+					1,
+					"insert",
+					{
+						"characters": ":"
+					},
+					"AQAAAAoDAAAAAAAACwMAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACgMAAAAAAAAKAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					250,
+					2,
+					"left_delete",
+					null,
+					"AgAAAAoDAAAAAAAACgMAAAAAAAABAAAAOgkDAAAAAAAACQMAAAAAAAABAAAAOg",
+					"AQAAAAAAAAABAAAACwMAAAAAAAALAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					251,
+					1,
+					"insert",
+					{
+						"characters": "::"
+					},
+					"AgAAAAkDAAAAAAAACgMAAAAAAAAAAAAACgMAAAAAAAALAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACQMAAAAAAAAJAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					252,
+					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"AQAAAPoCAAAAAAAA/QIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACwMAAAAAAAALAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					254,
+					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"AQAAAPoCAAAAAAAA+gIAAAAAAAADAAAALy8g",
+					"AQAAAAAAAAABAAAADgMAAAAAAAAOAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					255,
+					2,
+					"left_delete",
+					null,
+					"AgAAAAoDAAAAAAAACgMAAAAAAAABAAAAOgkDAAAAAAAACQMAAAAAAAABAAAAOg",
+					"AQAAAAAAAAABAAAACwMAAAAAAAALAwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					256,
+					1,
+					"insert",
+					{
+						"characters": "::"
+					},
+					"AgAAAAkDAAAAAAAACgMAAAAAAAAAAAAACgMAAAAAAAALAwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAACQMAAAAAAAAJAwAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "crates/server/Cargo.toml",
+			"file_size": 681,
+			"file_write_time": 134413240204920875,
+			"settings":
+			{
+				"buffer_size": 681,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "crates/server/src/db.rs",
+			"file_size": 1817,
+			"file_write_time": 134413235457720673,
+			"settings":
+			{
+				"buffer_size": 1817,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					14,
+					2,
+					"left_delete",
+					null,
+					"AgAAAJoDAAAAAAAAmgMAAAAAAAA4AAAAICAgICAgICAgICAgIGtpbmQgICAgICAgICAgVEVYVCBOT1QgTlVMTCBERUZBVUxUICdib29sJyyZAwAAAAAAAJkDAAAAAAAAAQAAAAo",
+					"AQAAAAAAAAABAAAA0gMAAAAAAACaAwAAAAAAAAAAAAAAAAAA"
 				]
 			]
 		}
@@ -578,11 +1579,11 @@
 			],
 			[
 				"Packages/Rust/Cargo.sublime-build",
-				""
+				"Run"
 			]
 		]
 	],
-	"build_varint": "",
+	"build_varint": "Run",
 	"command_palette":
 	{
 		"height": 0.0,
@@ -590,16 +1591,16 @@
 		"selected_items":
 		[
 			[
+				"inde",
+				"Indentation: Reindent Lines"
+			],
+			[
 				"symbol",
 				"LSP: Goto Symbol"
 			],
 			[
 				"symbo",
 				"LSP: Goto Symbol"
-			],
-			[
-				"inde",
-				"Indentation: Reindent Lines"
 			],
 			[
 				"inden",
@@ -667,12 +1668,14 @@
 	],
 	"file_history":
 	[
+		"/home/ljubchyk/flagengine/crates/server/Cargo.toml",
+		"/home/ljubchyk/flagengine/crates/server/src/db.rs",
+		"/home/ljubchyk/flagengine/crates/server/src/domain.rs",
+		"/home/ljubchyk/flagengine/crates/server/src/flag_repo.rs",
 		"/home/ljubchyk/flagengine/crates/evaluator/src/lib.rs",
 		"/home/ljubchyk/flagengine/crates/evaluator/Cargo.toml",
-		"/home/ljubchyk/flagengine/crates/server/Cargo.toml",
+		"/home/ljubchyk/flagengine/crates/server/src/worker.rs",
 		"/home/ljubchyk/flagengine/Cargo.toml",
-		"/home/ljubchyk/flagengine/crates/server/src/domain.rs",
-		"/home/ljubchyk/flagengine/crates/server/src/db.rs",
 		"/home/ljubchyk/flagengine/src/audit_repo.rs",
 		"/home/ljubchyk/flagengine/src/admin.rs",
 		"/home/ljubchyk/dev/FlagEngine/src/db.rs",
@@ -739,6 +1742,7 @@
 		"height": 98.0,
 		"where_history":
 		[
+			"",
 			"/home/ljubchyk/dev/FlagEngine/src",
 			"<current file>",
 			"/home/ljubchyk/dev/FlagEngine,<project filters>"
@@ -749,6 +1753,8 @@
 		"case_sensitive": false,
 		"find_history":
 		[
+			"50",
+			"raw_to_flag",
 			"enum",
 			"FlagView",
 			"desc",
@@ -840,19 +1846,18 @@
 				{
 					"buffer": 0,
 					"file": "crates/server/src/domain.rs",
-					"selected": true,
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 5133,
+						"buffer_size": 5176,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								2657,
-								2657
+								4294,
+								4294
 							]
 						],
 						"settings":
@@ -881,10 +1886,141 @@
 							"translate_tabs_to_spaces": true
 						},
 						"translation.x": 0.0,
-						"translation.y": 1324.0,
+						"translation.y": 2591.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "crates/server/src/flag_repo.rs",
+					"selected": true,
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2547,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								779,
+								779
+							]
+						],
+						"settings":
+						{
+							"auto_complete_triggers":
+							[
+								{
+									"characters": "<",
+									"selector": "text.html, text.xml"
+								},
+								{
+									"rhs_empty": true,
+									"selector": "punctuation.accessor"
+								},
+								{
+									"characters": ":.'(",
+									"selector": "meta.tag, source - comment - string.quoted.double.block - string.quoted.single.block - string.unquoted.heredoc",
+									"server": "LSP-rust-analyzer"
+								}
+							],
+							"lsp_active": true,
+							"lsp_uri": "file:///home/ljubchyk/flagengine/crates/server/src/flag_repo.rs",
+							"show_definitions": false,
+							"syntax": "Packages/Rust/Rust.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 112.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "crates/server/Cargo.toml",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 681,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///home/ljubchyk/flagengine/crates/server/Cargo.toml",
+							"syntax": "Packages/TOML/TOML.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "crates/server/src/db.rs",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1817,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1075,
+								1075
+							]
+						],
+						"settings":
+						{
+							"auto_complete_triggers":
+							[
+								{
+									"characters": "<",
+									"selector": "text.html, text.xml"
+								},
+								{
+									"rhs_empty": true,
+									"selector": "punctuation.accessor"
+								},
+								{
+									"characters": ":.'(",
+									"selector": "meta.tag, source - comment - string.quoted.double.block - string.quoted.single.block - string.unquoted.heredoc",
+									"server": "LSP-rust-analyzer"
+								}
+							],
+							"lsp_active": true,
+							"lsp_uri": "file:///home/ljubchyk/flagengine/crates/server/src/db.rs",
+							"show_definitions": false,
+							"syntax": "Packages/Rust/Rust.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 281.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
 					"stack_multiselect": false,
 					"type": "text"
 				}
@@ -1023,7 +2159,7 @@
 	"show_open_files": false,
 	"show_tabs": true,
 	"side_bar_visible": true,
-	"side_bar_width": 150.0,
+	"side_bar_width": 244.0,
 	"status_bar_visible": true,
 	"template_settings":
 	{

@@ -85,9 +85,9 @@ impl TryFrom<&str> for FlagStatus {
 pub struct Flag {
     key: String,
     status: FlagStatus,
+    updated_at: i64,
     rules: Vec<Rule>,
     default: Value,
-    updated_at: i64,
 }
 
 impl Flag {
@@ -156,13 +156,14 @@ impl Flag {
         }
     }
 
-    pub(crate) fn restore(key: String, status: FlagStatus, updated_at: i64) -> Self {
-        todo!()
-        // Self {
-        //     key,
-        //     status,
-        //     updated_at,
-        // }
+    pub(crate) fn restore(key: String, status: FlagStatus, updated_at: i64, rules: Vec<Rule>, default: Value) -> Self {
+        Self {
+            key,
+            status,
+            rules,
+            default,
+            updated_at,
+        }
     }
 
     pub fn key(&self) -> &str {
@@ -175,6 +176,14 @@ impl Flag {
 
     pub fn updated_at(&self) -> i64 {
         self.updated_at
+    }
+
+    pub fn rules(&self) -> &Vec<Rule> {
+        &self.rules
+    }
+
+    pub fn default(&self) -> &Value {
+        &self.default
     }
 
     pub fn is_archived(&self) -> bool {
