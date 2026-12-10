@@ -1,11 +1,7 @@
 use axum::{
-    Json, Router,
-    extract::{DefaultBodyLimit, Path, Query, Request, State},
-    http::{StatusCode, header},
-    middleware::{self, Next},
-    response::{IntoResponse, Response},
-    routing::{get, post},
+    Json, Router, extract::{DefaultBodyLimit, Path, Query, Request, State}, http::{StatusCode, header}, middleware::{self, Next}, response::{IntoResponse, Response}, routing::{get, post, put},
 };
+use evaluator::{Rule, Value};
 use serde::{Deserialize, Serialize};
 use std::{sync::Arc, time::Duration};
 use subtle::ConstantTimeEq;
@@ -30,7 +26,7 @@ impl IntoResponse for AppError {
             AppError::Database(_) => StatusCode::INTERNAL_SERVER_ERROR,
             AppError::Pool(_) => StatusCode::INTERNAL_SERVER_ERROR,
             AppError::Join(_) => StatusCode::INTERNAL_SERVER_ERROR,
-            // AppError::Render(_) => StatusCode::INTERNAL_SERVER_ERROR,
+            AppError::InvalidRules(_) => StatusCode::BAD_REQUEST,
         };
 
         // Внутрішні помилки клієнту не показуємо, лише пишемо в stderr.
@@ -61,6 +57,7 @@ pub fn router(state: AppState) -> Router {
         .route("/flags/{key}/enable", post(enable_flag))
         .route("/flags/{key}/disable", post(disable_flag))
         .route("/flags/{key}/archive", post(archive_flag))
+        .route("/flags/{key}/rules", put(set_rules))
         .route_layer(middleware::from_fn_with_state(
             state.clone(),
             require_admin_key,
@@ -175,11 +172,32 @@ async fn archive_flag(
     Ok(StatusCode::NO_CONTENT)
 }
 
+#[derive(Deserialize)]
+struct SetRulesRequest {
+    rules: Vec<Rule>,
+    default: Value,
+    actor: String,
+}
+
+async fn set_rules(
+    State(state): State<AppState>,
+    Path(key): Path<String>,
+    Json(body): Json<SetRulesRequest>,
+) -> Result<StatusCode, AppError> {
+    let service = state.service.clone();
+
+    tokio::task::spawn_blocking(move || service.set_flag_rules(key, body.actor, body.rules, body.default)).await??;
+
+    Ok(StatusCode::NO_CONTENT)
+}
+
 #[derive(Serialize)]
 struct FlagResponse {
     key: String,
     status: String,
     updated_at: i64,
+    rules: Vec<Rule>,
+    default: Value,
 }
 
 impl From<&Flag> for FlagResponse {
@@ -188,6 +206,8 @@ impl From<&Flag> for FlagResponse {
             key: flag.key().to_owned(),
             status: flag.status().as_str().to_owned(),
             updated_at: flag.updated_at(),
+            rules: flag.rules().to_owned(),
+            default: flag.default().to_owned()
         }
     }
 }

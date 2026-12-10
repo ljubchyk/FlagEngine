@@ -16,7 +16,10 @@ use std::{error::Error, sync::Arc};
 
 use tokio::signal::unix::{SignalKind, signal};
 
-use crate::{cache::FlagCache, domain::FlagStatus, flag_repo::FlagFilter, http::AppState, service::FlagService};
+use crate::{
+    cache::FlagCache, domain::FlagStatus, flag_repo::FlagFilter, http::AppState,
+    service::FlagService,
+};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
@@ -29,11 +32,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let cache = Arc::new(FlagCache::new());
     let flags = flag_repo::find_all(&conn, FlagFilter::Active)?;
 
-    cache.hydrate(
-        flags
-            .into_iter()
-            .map(|flag| (flag.key().to_owned(), matches!(flag.status(), FlagStatus::Enabled))),
-    );
+    cache.hydrate(flags.into_iter().map(|flag| {
+        (
+            flag.key().to_owned(),
+            matches!(flag.status(), FlagStatus::Enabled),
+        )
+    }));
 
     let (waker, wake_rx) = std::sync::mpsc::sync_channel::<()>(1);
 

@@ -1,7 +1,8 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-/// Значення, яке повертає прапорець. Поки лише Bool (етап variations додасть інші).
+/// The value a flag evaluates to. Only `Bool` for now; other types will come
+/// with the variations stage.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -10,7 +11,7 @@ pub enum Value {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-#[serde(tag = "op", content = "value", rename_all = "lowercase")]
+#[serde(tag = "op", content = "value", rename_all = "snake_case")]
 pub enum Operator {
     Eq(String),
     In(Vec<String>),
@@ -23,12 +24,20 @@ pub struct Condition {
     pub operator: Operator,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Rollout {
+    All,
+    Percentage(u16),
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Rule {
-    /// Усі умови мають виконатись (AND). Порожній список означає «всі».
+    /// All conditions must match (AND). An empty list matches everyone.
     pub conditions: Vec<Condition>,
-    /// Частка користувачів у базисних пунктах: 0..=10_000. None означає 100%.
-    pub rollout: Option<u16>,
+    /// Which share of matching users gets the value. `Percentage` is in basis
+    /// points (0..=10_000) and requires a `user_id`; `All` does not.
+    pub rollout: Rollout,
     pub value: Value,
 }
 
@@ -36,11 +45,11 @@ pub struct Rule {
 pub struct FlagConfig {
     pub key: String,
     pub enabled: bool,
-    /// Порядок важливий: перше правило, що спрацювало, перемагає.
+    /// Order matters: the first matching rule wins.
     pub rules: Vec<Rule>,
-    /// Значення, якщо прапорець увімкнено, але жодне правило не спрацювало.
+    /// Returned when the flag is enabled but no rule matches.
     pub default: Value,
-    /// Значення вимкненого прапорця.
+    /// Returned when the flag is disabled.
     pub off: Value,
 }
 
@@ -92,10 +101,9 @@ fn rule_matches(flag_key: &str, rule: &Rule, ctx: &EvalContext) -> bool {
     }
 
     match rule.rollout {
-        None => true,
-        // Без user_id неможливо стабільно розподілити, тож правило не спрацьовує.
-        Some(percent) => match &ctx.user_id {
-            Some(user_id) => bucket(flag_key, user_id) < u32::from(percent),
+        Rollout::All => true,
+        Rollout::Percentage(value) => match &ctx.user_id {
+            Some(user_id) => bucket(flag_key, user_id) < u32::from(value),
             None => false,
         },
     }
@@ -113,12 +121,13 @@ fn condition_matches(condition: &Condition, ctx: &EvalContext) -> bool {
     }
 }
 
-/// Кошик користувача 0..10_000 для прапорця.
+/// The user's bucket (0..10_000) for a given flag.
 ///
-/// Це контракт між сервером і всіма SDK: алгоритм не можна змінювати,
-/// інакше користувачі «перескочать» між кошиками.
-/// FNV-1a 64 + фіналізатор murmur3 (fmix64) для рівномірних молодших бітів.
-/// Роздільник ':' безпечний, бо ключ прапорця не може його містити.
+/// This is a contract between the server and all SDKs: the algorithm must never
+/// change, otherwise users would move between buckets.
+/// Uses FNV-1a 64 plus the murmur3 finalizer (fmix64) to distribute the low
+/// bits evenly.
+/// The ':' separator is safe because a flag key cannot contain it.
 pub fn bucket(flag_key: &str, user_id: &str) -> u32 {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for byte in flag_key.bytes().chain([b':']).chain(user_id.bytes()) {
@@ -149,7 +158,7 @@ mod tests {
         }
     }
 
-    fn rule(conditions: Vec<Condition>, rollout: Option<u16>) -> Rule {
+    fn rule(conditions: Vec<Condition>, rollout: Rollout) -> Rule {
         Rule {
             conditions,
             rollout,
@@ -176,7 +185,7 @@ mod tests {
 
     #[test]
     fn disabled_flag_returns_off_and_ignores_rules() {
-        let mut f = flag(vec![rule(vec![], None)]);
+        let mut f = flag(vec![rule(vec![], Rollout::All)]);
         f.enabled = false;
 
         let result = evaluate(&f, &ctx(None, &[]));
@@ -192,7 +201,7 @@ mod tests {
 
     #[test]
     fn empty_conditions_match_everyone() {
-        let result = evaluate(&flag(vec![rule(vec![], None)]), &ctx(None, &[]));
+        let result = evaluate(&flag(vec![rule(vec![], Rollout::All)]), &ctx(None, &[]));
         assert_eq!(result.reason, Reason::Rule(0));
         assert_eq!(result.value, Value::Bool(true));
     }
@@ -200,9 +209,9 @@ mod tests {
     #[test]
     fn first_matching_rule_wins() {
         let f = flag(vec![
-            rule(vec![cond("country", Operator::Eq("pl".into()))], None),
-            rule(vec![cond("plan", Operator::Eq("pro".into()))], None),
-            rule(vec![], None),
+            rule(vec![cond("country", Operator::Eq("pl".into()))], Rollout::All),
+            rule(vec![cond("plan", Operator::Eq("pro".into()))], Rollout::All),
+            rule(vec![], Rollout::All),
         ]);
 
         let result = evaluate(&f, &ctx(None, &[("country", "ua"), ("plan", "pro")]));
@@ -216,7 +225,7 @@ mod tests {
                 cond("country", Operator::Eq("ua".into())),
                 cond("plan", Operator::Eq("pro".into())),
             ],
-            None,
+            Rollout::All,
         )]);
 
         let result = evaluate(&f, &ctx(None, &[("country", "ua"), ("plan", "free")]));
@@ -249,13 +258,13 @@ mod tests {
     #[test]
     fn rollout_bounds() {
         let c = ctx(Some("user-1"), &[]);
-        assert_eq!(evaluate(&flag(vec![rule(vec![], Some(0))]), &c).reason, Reason::Default);
-        assert_eq!(evaluate(&flag(vec![rule(vec![], Some(10_000))]), &c).reason, Reason::Rule(0));
+        assert_eq!(evaluate(&flag(vec![rule(vec![], Rollout::Percentage(0))]), &c).reason, Reason::Default);
+        assert_eq!(evaluate(&flag(vec![rule(vec![], Rollout::Percentage(10_000))]), &c).reason, Reason::Rule(0));
     }
 
     #[test]
     fn rollout_without_user_id_does_not_match() {
-        let f = flag(vec![rule(vec![], Some(10_000))]);
+        let f = flag(vec![rule(vec![], Rollout::Percentage(10_000))]);
         assert_eq!(evaluate(&f, &ctx(None, &[])).reason, Reason::Default);
     }
 
@@ -272,7 +281,7 @@ mod tests {
 
     #[test]
     fn rollout_distribution_is_close_to_percent() {
-        let f = flag(vec![rule(vec![], Some(5_000))]);
+        let f = flag(vec![rule(vec![], Rollout::Percentage(5_000))]);
         let enabled = (0..10_000)
             .filter(|i| {
                 let c = ctx(Some(&format!("user-{i}")), &[]);
@@ -283,10 +292,24 @@ mod tests {
         assert!((4_800..=5_200).contains(&enabled), "enabled = {enabled}");
     }
 
-    // #[test]
-    // fn value_json_roundtrip() {
-    //     assert_eq!(serde_json::to_string(&Value::Bool(true)).unwrap(), "true");
-    //     assert_eq!(serde_json::from_str::<Value>("false").unwrap(), Value::Bool(false));
-    //     assert!(serde_json::from_str::<Value>("\"x\"").is_err());
-    // }
+    #[test]
+    fn value_json_roundtrip() {
+        assert_eq!(serde_json::to_string(&Value::Bool(true)).unwrap(), "true");
+        assert_eq!(serde_json::from_str::<Value>("false").unwrap(), Value::Bool(false));
+        assert!(serde_json::from_str::<Value>("\"x\"").is_err());
+    }
+    
+    #[test]
+    fn rules_json_format_is_stable() {
+        let json = r#"[{
+            "conditions": [{ "attribute": "country", "operator": { "op": "in", "value": ["UA"] } }],
+            "rollout": { "percentage": 5000 },
+            "value": true
+        }]"#;
+
+        let rules: Vec<Rule> = serde_json::from_str(json).unwrap();
+        let expected: serde_json::Value = serde_json::from_str(json).unwrap();
+
+        assert_eq!(serde_json::to_value(&rules).unwrap(), expected);
+    }
 }

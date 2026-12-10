@@ -1,8 +1,10 @@
-use evaluator::{Rule, Value};
+use evaluator::{Operator, Rollout, Rule, Value};
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::app_error::AppError;
+
+const MAX_ROLLOUT: u16 = 10_000;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type")]
@@ -11,6 +13,7 @@ pub enum EventPayload {
     FlagEnabled,
     FlagDisabled,
     FlagArchived,
+    RulesSet { rules: Vec<Rule>, default: Value },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -46,6 +49,42 @@ fn validate_key(raw: &str) -> Result<(), AppError> {
         return Err(AppError::InvalidKey(
             "must start and end with a letter or digit",
         ));
+    }
+
+    Ok(())
+}
+
+fn validate_rules(rules: &[Rule]) -> Result<(), AppError> {
+    for (i, rule) in rules.iter().enumerate() {
+        if let Rollout::Percentage(rollout) = rule.rollout
+            && rollout > MAX_ROLLOUT
+        {
+            return Err(AppError::InvalidRules(format!(
+                "rule {i}: rollout must be 0..={MAX_ROLLOUT}"
+            )));
+        }
+
+        for condition in &rule.conditions {
+            if condition.attribute.trim().is_empty() {
+                return Err(AppError::InvalidRules(format!(
+                    "rule {i}: attribute must not be empty"
+                )));
+            }
+
+            match &condition.operator {
+                Operator::In(list) if list.is_empty() => {
+                    return Err(AppError::InvalidRules(format!(
+                        "rule {i}: 'in' needs at least one value"
+                    )));
+                }
+                Operator::Contains(part) if part.is_empty() => {
+                    return Err(AppError::InvalidRules(format!(
+                        "rule {i}: 'contains' must not be empty"
+                    )));
+                }
+                _ => {}
+            }
+        }
     }
 
     Ok(())
@@ -102,12 +141,7 @@ impl Flag {
             updated_at: now_ms(),
         };
 
-        let event = flag.event(
-            actor,
-            EventPayload::FlagCreated {
-                enabled: false,
-            },
-        );
+        let event = flag.event(actor, EventPayload::FlagCreated { enabled: false });
 
         Ok((flag, event))
     }
@@ -122,7 +156,7 @@ impl Flag {
                 let event = self.event(actor, EventPayload::FlagEnabled);
 
                 Ok(Some(event))
-            },
+            }
             FlagStatus::Archived => Err(AppError::Archived),
         }
     }
@@ -136,7 +170,7 @@ impl Flag {
                 let event = self.event(actor, EventPayload::FlagDisabled);
 
                 Ok(Some(event))
-            },
+            }
             FlagStatus::Disabled => Ok(None),
             FlagStatus::Archived => Err(AppError::Archived),
         }
@@ -151,12 +185,49 @@ impl Flag {
                 let event = self.event(actor, EventPayload::FlagArchived);
 
                 Some(event)
-            },
+            }
             FlagStatus::Archived => None,
         }
     }
 
-    pub(crate) fn restore(key: String, status: FlagStatus, updated_at: i64, rules: Vec<Rule>, default: Value) -> Self {
+    pub fn set_rules(
+        &mut self,
+        rules: Vec<Rule>,
+        default: Value,
+        actor: String,
+    ) -> Result<Option<DomainEvent>, AppError> {
+        if self.is_archived() {
+            return Err(AppError::Archived);
+        }
+
+        validate_rules(&rules)?;
+
+        if self.rules == rules && self.default == default {
+            return Ok(None);
+        }
+
+        self.rules = rules;
+        self.default = default;
+        self.updated_at = now_ms();
+
+        let event = self.event(
+            actor,
+            EventPayload::RulesSet {
+                rules: self.rules.clone(),
+                default: self.default.clone(),
+            },
+        );
+
+        Ok(Some(event))
+    }
+
+    pub(crate) fn restore(
+        key: String,
+        status: FlagStatus,
+        updated_at: i64,
+        rules: Vec<Rule>,
+        default: Value,
+    ) -> Self {
         Self {
             key,
             status,

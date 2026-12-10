@@ -1,3 +1,4 @@
+use evaluator::{Rule, Value};
 use rusqlite::TransactionBehavior;
 use std::sync::mpsc::SyncSender;
 
@@ -84,6 +85,23 @@ impl FlagService {
         let mut flag = flag_repo::find(&tx, &key)?.ok_or(AppError::FlagNotFound(key))?;
 
         if let Some(event) = flag.archive(actor) {
+            flag_repo::update(&tx, &flag)?;
+            notify_sync_subscribers(&tx, &event)?;
+
+            tx.commit()?;
+            self.wake_worker();
+        }
+
+        Ok(())
+    }
+
+    pub fn set_flag_rules(&self, key: String, actor: String, rules: Vec<Rule>, default: Value) -> Result<(), AppError> {
+        let mut conn = self.pool.get()?;
+        let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+
+        let mut flag = flag_repo::find(&tx, &key)?.ok_or(AppError::FlagNotFound(key))?;
+
+        if let Some(event) = flag.set_rules(rules, default, actor)? {
             flag_repo::update(&tx, &flag)?;
             notify_sync_subscribers(&tx, &event)?;
 

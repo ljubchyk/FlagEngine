@@ -22,4 +22,7 @@ pub enum AppError {
 
     #[error("blocking task failed: {0}")]
     Join(#[from] tokio::task::JoinError),
+
+    #[error("invalid rules: {0}")]
+    InvalidRules(String),
 }

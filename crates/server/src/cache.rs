@@ -41,6 +41,7 @@ impl FlagCache {
                 EventPayload::FlagArchived => {
                     map.remove(&event.key);
                 }
+                EventPayload::RulesSet { .. } => todo!()
             }
         }
 

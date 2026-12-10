@@ -1,7 +1,14 @@
-use crate::{app_error::AppError, db::Json, domain::{Flag, FlagStatus}};
+use crate::{
+    app_error::AppError,
+    db::Json,
+    domain::{Flag, FlagStatus},
+};
 use evaluator::{Rule, Value};
 use rusqlite::{
-    Connection, Error::SqliteFailure, OptionalExtension, Result, Row, ToSql, Transaction, params, types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef}
+    Connection,
+    Error::SqliteFailure,
+    OptionalExtension, Result, Row, ToSql, Transaction, params,
+    types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef},
 };
 
 impl ToSql for FlagStatus {
@@ -79,9 +86,11 @@ pub fn update(tx: &Transaction, flag: &Flag) -> Result<()> {
 }
 
 pub fn find(conn: &Connection, key: &str) -> Result<Option<Flag>> {
-    conn.prepare_cached("SELECT key, status, updated_at, rules, default_value FROM flags WHERE key = ?1")?
-        .query_row(params![key], row_to_flag)
-        .optional()
+    conn.prepare_cached(
+        "SELECT key, status, updated_at, rules, default_value FROM flags WHERE key = ?1",
+    )?
+    .query_row(params![key], row_to_flag)
+    .optional()
 }
 
 pub fn find_all(conn: &Connection, filter: FlagFilter) -> Result<Vec<Flag>> {

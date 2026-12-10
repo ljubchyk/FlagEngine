@@ -8,16 +8,20 @@ use serde::Deserialize;
 use time::OffsetDateTime;
 
 use crate::{
-    app_error::AppError::{self, FlagNotFound}, domain::{DomainEvent, EventPayload, Flag, FlagStatus}, flag_repo::FlagFilter, http::AppState,
+    app_error::AppError::{self, FlagNotFound},
+    domain::{DomainEvent, EventPayload, Flag, FlagStatus},
+    flag_repo::FlagFilter,
+    http::AppState,
 };
 
-use maud::{html, Markup, PreEscaped, DOCTYPE};
+use maud::{DOCTYPE, Markup, PreEscaped, html};
 
 const STYLES: &str = include_str!("../templates/styles.css");
-const FLAGS_CSS: &str = "";//include_str!("../templates/flags.css");
+const FLAGS_CSS: &str = ""; //include_str!("../templates/flags.css");
 const FLAGS_JS: &str = include_str!("../templates/flags.js");
-const NEW_CSS: &str = "";//include_str!("../templates/new.css");
-const ARCHIVE_CONFIRMATION_MSG: &str = "Archive this flag? It cannot be restored and the key cannot be reused.";
+const NEW_CSS: &str = ""; //include_str!("../templates/new.css");
+const ARCHIVE_CONFIRMATION_MSG: &str =
+    "Archive this flag? It cannot be restored and the key cannot be reused.";
 
 pub fn router() -> Router<AppState> {
     Router::new()
@@ -47,11 +51,21 @@ fn format_utc(ms: i64) -> String {
 }
 
 mod paths {
-    pub fn flag(key: &str) -> String { format!("/admin/flags/{key}") }
-    pub fn enable(key: &str) -> String { format!("/admin/flags/{key}/enable") }
-    pub fn disable(key: &str) -> String { format!("/admin/flags/{key}/disable") }
-    pub fn archive(key: &str) -> String { format!("/admin/flags/{key}/archive") }
-    pub fn audit(key: &str) -> String { format!("/admin/flags/{key}/audit") }
+    pub fn flag(key: &str) -> String {
+        format!("/admin/flags/{key}")
+    }
+    pub fn enable(key: &str) -> String {
+        format!("/admin/flags/{key}/enable")
+    }
+    pub fn disable(key: &str) -> String {
+        format!("/admin/flags/{key}/disable")
+    }
+    pub fn archive(key: &str) -> String {
+        format!("/admin/flags/{key}/archive")
+    }
+    pub fn audit(key: &str) -> String {
+        format!("/admin/flags/{key}/audit")
+    }
     pub const NEW: &str = "/admin/flags/new";
 }
 
@@ -111,10 +125,18 @@ impl FlagRow {
         }
     }
 
-    pub fn url(&self) -> String { paths::flag(self.key()) }
-    pub fn enable_url(&self) -> String { paths::enable(self.key()) }
-    pub fn disable_url(&self) -> String { paths::disable(self.key()) }
-    pub fn archive_url(&self) -> String { paths::archive(self.key()) }
+    pub fn url(&self) -> String {
+        paths::flag(self.key())
+    }
+    pub fn enable_url(&self) -> String {
+        paths::enable(self.key())
+    }
+    pub fn disable_url(&self) -> String {
+        paths::disable(self.key())
+    }
+    pub fn archive_url(&self) -> String {
+        paths::archive(self.key())
+    }
 }
 
 struct EventRow {
@@ -124,9 +146,9 @@ struct EventRow {
 
 impl EventRow {
     pub fn new(event: DomainEvent) -> Self {
-        Self { 
+        Self {
             created_at: format_utc(event.occurred_at),
-            event 
+            event,
         }
     }
 
@@ -140,6 +162,7 @@ impl EventRow {
             EventPayload::FlagEnabled => "enabled",
             EventPayload::FlagDisabled => "disabled",
             EventPayload::FlagArchived => "archived",
+            EventPayload::RulesSet { .. } => "rules set",
         }
     }
 }
@@ -178,68 +201,72 @@ fn flag_subheader(row: &FlagRow) -> Markup {
 }
 
 fn flags_view(rows: &[FlagRow]) -> Markup {
-    layout("Flags", FLAGS_CSS, html! {
-        div.header {
-            h1 { "Flags" }
-            a.btn-primary href=(paths::NEW) { "+ New Flag" }
-        }
-
-        div.sub-header {
-            button.tab.active data-tab="" data-status="0" { "Active" }
-            button.tab data-tab="" data-status="1" { "Archived" }
-            button.tab data-tab="" data-status="2" { "All" }
-            span.divider {}
-            input #q.search type="search" placeholder="Search by key..."
-                autocomplete="off" spellcheck="false";
-        }
-
-        table {
-            thead {
-                tr {
-                    th { "Key" }
-                    th.col-flag-status { "Status" }
-                    th.col-time { "Updated (UTC)" }
-                    th.col-flag-actions { "Action" }
-                }
+    layout(
+        "Flags",
+        FLAGS_CSS,
+        html! {
+            div.header {
+                h1 { "Flags" }
+                a.btn-primary href=(paths::NEW) { "+ New Flag" }
             }
-            tbody {
-                @for row in rows {
-                    tr data-key=(row.key()) data-status=(row.filter()) hidden[row.is_archived()] {
-                        td.cell-flag-key {
-                            a class={ "flag-key-link " (row.status_modifier()) }
-                                href={ (row.url()) } { (row.key()) }
-                        }
-                        td { (status_badge(row)) }
-                        td.time { (row.updated_at) }
-                        td.cell-flag-actions {
-                            @if row.can_enable() {
-                                form.flag-action-form method="POST"
-                                    action={ (row.enable_url()) } {
-                                    button.btn-inline { "turn on" }
-                                }
+
+            div.sub-header {
+                button.tab.active data-tab="" data-status="0" { "Active" }
+                button.tab data-tab="" data-status="1" { "Archived" }
+                button.tab data-tab="" data-status="2" { "All" }
+                span.divider {}
+                input #q.search type="search" placeholder="Search by key..."
+                    autocomplete="off" spellcheck="false";
+            }
+
+            table {
+                thead {
+                    tr {
+                        th { "Key" }
+                        th.col-flag-status { "Status" }
+                        th.col-time { "Updated (UTC)" }
+                        th.col-flag-actions { "Action" }
+                    }
+                }
+                tbody {
+                    @for row in rows {
+                        tr data-key=(row.key()) data-status=(row.filter()) hidden[row.is_archived()] {
+                            td.cell-flag-key {
+                                a class={ "flag-key-link " (row.status_modifier()) }
+                                    href={ (row.url()) } { (row.key()) }
                             }
-                            @if row.can_disable() {
-                                form.flag-action-form method="POST"
-                                    action={ (&row.disable_url()) } {
-                                    button.btn-inline { "turn off" }
+                            td { (status_badge(row)) }
+                            td.time { (row.updated_at) }
+                            td.cell-flag-actions {
+                                @if row.can_enable() {
+                                    form.flag-action-form method="POST"
+                                        action={ (row.enable_url()) } {
+                                        button.btn-inline { "turn on" }
+                                    }
                                 }
-                            }
-                            @if row.can_archive() {
-                                form.flag-action-form method="POST"
-                                    action={ (&row.archive_url()) }
-                                    onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
-                                    button.btn-inline { "archive" }
+                                @if row.can_disable() {
+                                    form.flag-action-form method="POST"
+                                        action={ (&row.disable_url()) } {
+                                        button.btn-inline { "turn off" }
+                                    }
+                                }
+                                @if row.can_archive() {
+                                    form.flag-action-form method="POST"
+                                        action={ (&row.archive_url()) }
+                                        onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
+                                        button.btn-inline { "archive" }
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
-        }
-        div.empty #empty hidden { "No flags found." }
+            div.empty #empty hidden { "No flags found." }
 
-        script { (PreEscaped(FLAGS_JS)) }
-    })
+            script { (PreEscaped(FLAGS_JS)) }
+        },
+    )
 }
 
 fn events_table(events: &[EventRow]) -> Markup {
@@ -267,45 +294,49 @@ fn events_table(events: &[EventRow]) -> Markup {
 
 fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
     let key = row.key();
-    layout(key, "", html! {
-        div.header {
-            h1 { "Flag" }
-            a.btn-secondary href="/admin" { "← Flags" }
-        }
+    layout(
+        key,
+        "",
+        html! {
+            div.header {
+                h1 { "Flag" }
+                a.btn-secondary href="/admin" { "← Flags" }
+            }
 
-        (flag_subheader(row))
+            (flag_subheader(row))
 
-        @if !row.is_archived() {
-            div.actions {
-                @if row.can_disable() {
-                    form method="POST" action={ "/admin/flags/" (key) "/disable?next=flag" } {
-                        button.btn-primary { "Turn off" }
+            @if !row.is_archived() {
+                div.actions {
+                    @if row.can_disable() {
+                        form method="POST" action={ "/admin/flags/" (key) "/disable?next=flag" } {
+                            button.btn-primary { "Turn off" }
+                        }
                     }
-                }
-                @if row.can_enable() {
-                    form method="POST" action={ "/admin/flags/" (key) "/enable?next=flag" } {
-                        button.btn-primary { "Turn on" }
+                    @if row.can_enable() {
+                        form method="POST" action={ "/admin/flags/" (key) "/enable?next=flag" } {
+                            button.btn-primary { "Turn on" }
+                        }
                     }
-                }
-                @if row.can_archive() {
-                    form method="POST" action={ "/admin/flags/" (key) "/archive?next=flag" }
-                    onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
-                        button.btn-secondary { "Archive" }
+                    @if row.can_archive() {
+                        form method="POST" action={ "/admin/flags/" (key) "/archive?next=flag" }
+                        onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
+                            button.btn-secondary { "Archive" }
+                        }
                     }
                 }
             }
-        }
 
-        h2.section { "History" }
-        @if events.is_empty() {
-            div.empty { "No events yet." }
-        } @else {
-            (events_table(events))
-            @if has_more {
-                a.more href={ (paths::audit(key)) } { "All history →" }
+            h2.section { "History" }
+            @if events.is_empty() {
+                div.empty { "No events yet." }
+            } @else {
+                (events_table(events))
+                @if has_more {
+                    a.more href={ (paths::audit(key)) } { "All history →" }
+                }
             }
-        }
-    })
+        },
+    )
 }
 
 async fn flags_page(State(state): State<AppState>) -> Result<Html<String>, AppError> {
@@ -337,7 +368,9 @@ async fn flag_page(
     let event_rows: Vec<EventRow> = audit.events.into_iter().map(EventRow::new).collect();
     let has_more = audit.next_before.is_some();
 
-    Ok(Html(flag_view(&flag_row, &event_rows, has_more).into_string()))
+    Ok(Html(
+        flag_view(&flag_row, &event_rows, has_more).into_string(),
+    ))
 }
 
 #[derive(Deserialize)]
@@ -362,30 +395,34 @@ async fn new_flag_page() -> Result<Html<String>, AppError> {
 }
 
 fn new_flag_view() -> Markup {
-    layout("New flag", NEW_CSS, html! {
-        div.header {
-            h1 { "New flag" }
-            a.btn-secondary href="/admin" { "← Flags" }
-        }
-
-        form.form-card method="POST"
-            action="/admin/flags" {
-                label for="key" { "Key" }
-                input #key name="key" type="text" autofocus
-                    autocomplete="off" spellcheck="false";
-                p.hint {
-                    r#"1-64 characters: a-z, 0-9, ".", "_" and "-"."#
-                    br;
-                    "Must start and end with a letter or digit."
-                    br;
-                    "The key cannot be changed later and cannot be reused after archiving."
-                }
-                div.actions {
-                    button.btn-primary type="submit" { "Create" }
-                    a.btn-secondary href="/admin" { "Cancel" }
-                }
+    layout(
+        "New flag",
+        NEW_CSS,
+        html! {
+            div.header {
+                h1 { "New flag" }
+                a.btn-secondary href="/admin" { "← Flags" }
             }
-    })
+
+            form.form-card method="POST"
+                action="/admin/flags" {
+                    label for="key" { "Key" }
+                    input #key name="key" type="text" autofocus
+                        autocomplete="off" spellcheck="false";
+                    p.hint {
+                        r#"1-64 characters: a-z, 0-9, ".", "_" and "-"."#
+                        br;
+                        "Must start and end with a letter or digit."
+                        br;
+                        "The key cannot be changed later and cannot be reused after archiving."
+                    }
+                    div.actions {
+                        button.btn-primary type="submit" { "Create" }
+                        a.btn-secondary href="/admin" { "Cancel" }
+                    }
+                }
+        },
+    )
 }
 
 #[derive(Deserialize)]
@@ -462,29 +499,35 @@ async fn audit_flag_page(
     let event_rows: Vec<EventRow> = audit.events.into_iter().map(EventRow::new).collect();
     let next_before = audit.next_before;
 
-    Ok(Html(audit_view(&flag_row, &event_rows, next_before).into_string()))
+    Ok(Html(
+        audit_view(&flag_row, &event_rows, next_before).into_string(),
+    ))
 }
 
 fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> Markup {
     let key = row.key();
 
-    layout(key, "", html! {
-        div.header {
-            h1 { "History" }
-            a.btn-secondary href={"/admin/flags/" (key)} { "← Flag" }
-        }
-
-        (flag_subheader(row))
-
-        @if events.is_empty() {
-            div.empty { "No events yet." }
-        } @else {
-            (events_table(events))
-            @if let Some(before) = next_before {
-                a.more href={ "/admin/flags/" (key) "/audit?before=" (&before) } { "Older →" }
+    layout(
+        key,
+        "",
+        html! {
+            div.header {
+                h1 { "History" }
+                a.btn-secondary href={"/admin/flags/" (key)} { "← Flag" }
             }
-        }
-    })
+
+            (flag_subheader(row))
+
+            @if events.is_empty() {
+                div.empty { "No events yet." }
+            } @else {
+                (events_table(events))
+                @if let Some(before) = next_before {
+                    a.more href={ "/admin/flags/" (key) "/audit?before=" (&before) } { "Older →" }
+                }
+            }
+        },
+    )
 }
 
 // // Сторінка створення прапорця:

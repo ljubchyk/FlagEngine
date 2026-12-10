@@ -23,12 +23,7 @@ pub fn append(tx: &Transaction, event: &DomainEvent) -> Result<()> {
     tx.execute(
         "INSERT INTO audit (key, actor, payload, created_at)
          VALUES (?1, ?2, ?3, ?4)",
-        params![
-            event.key,
-            event.actor,
-            event.payload,
-            event.occurred_at
-        ],
+        params![event.key, event.actor, event.payload, event.occurred_at],
     )?;
     Ok(())
 }
