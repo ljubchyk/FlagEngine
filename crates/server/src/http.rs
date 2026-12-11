@@ -1,5 +1,10 @@
 use axum::{
-    Json, Router, extract::{DefaultBodyLimit, Path, Query, Request, State}, http::{StatusCode, header}, middleware::{self, Next}, response::{IntoResponse, Response}, routing::{get, post, put},
+    Json, Router,
+    extract::{DefaultBodyLimit, Path, Query, Request, State},
+    http::{StatusCode, header},
+    middleware::{self, Next},
+    response::{IntoResponse, Response},
+    routing::{get, post, put},
 };
 use evaluator::{Rule, Value};
 use serde::{Deserialize, Serialize};
@@ -186,7 +191,10 @@ async fn set_rules(
 ) -> Result<StatusCode, AppError> {
     let service = state.service.clone();
 
-    tokio::task::spawn_blocking(move || service.set_flag_rules(key, body.actor, body.rules, body.default)).await??;
+    tokio::task::spawn_blocking(move || {
+        service.set_flag_rules(key, body.actor, body.rules, body.default)
+    })
+    .await??;
 
     Ok(StatusCode::NO_CONTENT)
 }
@@ -207,7 +215,7 @@ impl From<&Flag> for FlagResponse {
             status: flag.status().as_str().to_owned(),
             updated_at: flag.updated_at(),
             rules: flag.rules().to_owned(),
-            default: flag.default().to_owned()
+            default: flag.default().to_owned(),
         }
     }
 }

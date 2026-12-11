@@ -5,6 +5,21 @@ use rusqlite::{
     types::{FromSql, FromSqlError, FromSqlResult, ValueRef},
 };
 
+pub struct OutboxEvent {
+    pub seq: i64,
+    pub event: DomainEvent,
+}
+
+#[derive(Debug, thiserror::Error)]
+#[error("outbox event #{seq} is unreadable: {source}")]
+pub struct UnreadableEvent {
+    pub seq: i64,
+    #[source]
+    pub source: rusqlite::Error,
+}
+
+pub type PendingItem = std::result::Result<OutboxEvent, UnreadableEvent>;
+
 impl ToSql for DomainEvent {
     fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
         let json =
@@ -20,55 +35,47 @@ impl FromSql for DomainEvent {
     }
 }
 
-pub enum OutboxStatus {
-    Completed,
-    Failed,
-}
-
-impl ToSql for OutboxStatus {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        let raw = match self {
-            OutboxStatus::Completed => "Completed",
-            OutboxStatus::Failed => "Failed",
-        };
-
-        Ok(ToSqlOutput::from(raw))
-    }
-}
-
 pub fn enqueue(tx: &Transaction, event: &DomainEvent) -> Result<i64> {
     tx.execute(
-        "INSERT INTO outbox (payload, status) VALUES (?1, 'Pending')",
+        "INSERT INTO outbox (payload) VALUES (?1)",
         params![event],
     )?;
 
     Ok(tx.last_insert_rowid())
 }
 
-pub fn fetch_pending(conn: &Connection, limit: u32) -> Result<Vec<(i64, Result<DomainEvent>)>> {
+pub fn fetch_pending(conn: &Connection, limit: u32) -> Result<Vec<PendingItem>> {
     let mut stmt = conn.prepare_cached(
-        "SELECT seq, payload FROM outbox WHERE status = 'Pending' ORDER BY seq LIMIT ?1",
+        "SELECT seq, payload FROM outbox WHERE processed_at IS NULL ORDER BY seq LIMIT ?1",
     )?;
 
     let rows = stmt.query_map(params![limit], |row| {
         let seq: i64 = row.get(0)?;
-        let event: Result<DomainEvent> = row.get(1);
 
-        Ok((seq, event))
+        let item = match row.get::<_, DomainEvent>(1) {
+            Ok(event) => Ok(OutboxEvent { seq, event }),
+            Err(source) => Err(UnreadableEvent { seq, source }),
+        };
+
+        Ok(item)
     })?;
 
     rows.collect()
 }
 
-pub fn mark_batch(tx: &Transaction, seqs: &[i64], status: OutboxStatus) -> Result<()> {
+pub fn mark_processed(tx: &Transaction, seqs: &[i64], at: i64) -> Result<()> {
     if seqs.is_empty() {
         return Ok(());
     }
 
-    let mut stmt = tx.prepare_cached("UPDATE outbox SET status = ?2 WHERE seq = ?1")?;
+    let mut stmt = tx.prepare_cached("UPDATE outbox SET processed_at = ?2 WHERE seq = ?1")?;
     for seq in seqs {
-        stmt.execute(params![seq, status])?;
+        stmt.execute(params![seq, at])?;
     }
 
     Ok(())
+}
+
+pub fn last_seq(conn: &Connection) -> Result<i64> {
+    conn.query_row("SELECT COALESCE(MAX(seq), 0) FROM outbox", [], |r| r.get(0))
 }

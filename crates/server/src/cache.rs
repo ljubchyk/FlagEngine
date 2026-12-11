@@ -1,55 +1,38 @@
 use arc_swap::ArcSwap;
-use std::{collections::HashMap, sync::Arc};
+use std::sync::Arc;
 
-use crate::domain::{DomainEvent, EventPayload};
+use crate::outbox_repo::OutboxEvent;
+use crate::snapshot::Snapshot;
 
 pub struct FlagCache {
-    flags: ArcSwap<HashMap<String, bool>>,
+    current: ArcSwap<Snapshot>,
 }
 
 impl FlagCache {
     pub fn new() -> Self {
-        Self {
-            flags: ArcSwap::from_pointee(HashMap::new()),
-        }
+        Self { current: ArcSwap::from_pointee(Snapshot::empty()) }
     }
 
-    // pub fn is_enabled(&self, key: &str) -> bool {
-    //     let guard = self.flags.load();
-    //     guard.get(key).copied().unwrap_or(false)
+    // pub fn load(&self) -> Arc<Snapshot> {
+    //     self.current.load_full()
     // }
 
-    pub fn apply(&self, events: &[DomainEvent]) {
+    pub fn store(&self, snapshot: Snapshot) {
+        self.current.store(Arc::new(snapshot));
+    }
+
+    /// Called only from the worker, so the "load -> modify -> swap" sequence
+    /// never races with another writer.
+    pub fn apply(&self, events: &[OutboxEvent]) {
         if events.is_empty() {
             return;
         }
 
-        let mut map = HashMap::clone(&self.flags.load());
+        let mut next = Snapshot::clone(&self.current.load());
         for event in events {
-            match &event.payload {
-                EventPayload::FlagCreated {
-                    enabled: is_enabled,
-                } => {
-                    map.insert(event.key.clone(), *is_enabled);
-                }
-                EventPayload::FlagEnabled => {
-                    map.insert(event.key.clone(), true);
-                }
-                EventPayload::FlagDisabled => {
-                    map.insert(event.key.clone(), false);
-                }
-                EventPayload::FlagArchived => {
-                    map.remove(&event.key);
-                }
-                EventPayload::RulesSet { .. } => todo!()
-            }
+            next.apply(event);
         }
 
-        self.flags.store(Arc::new(map));
-    }
-
-    pub fn hydrate<I: IntoIterator<Item = (String, bool)>>(&self, flags: I) {
-        let map = flags.into_iter().collect::<HashMap<String, bool>>();
-        self.flags.store(Arc::new(map));
+        self.store(next);
     }
 }

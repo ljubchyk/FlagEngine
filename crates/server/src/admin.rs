@@ -162,7 +162,7 @@ impl EventRow {
             EventPayload::FlagEnabled => "enabled",
             EventPayload::FlagDisabled => "disabled",
             EventPayload::FlagArchived => "archived",
-            EventPayload::RulesSet { .. } => "rules set",
+            EventPayload::FlagRulesUpdated { .. } => "rules set",
         }
     }
 }
