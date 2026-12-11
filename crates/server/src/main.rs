@@ -11,13 +11,14 @@ mod http;
 mod outbox_repo;
 mod service;
 mod worker;
+mod snapshot;
 
 use std::{error::Error, sync::Arc};
 
 use tokio::signal::unix::{SignalKind, signal};
 
 use crate::{
-    cache::FlagCache, domain::FlagStatus, flag_repo::FlagFilter, http::AppState,
+    cache::FlagCache, http::AppState,
     service::FlagService,
 };
 
@@ -27,25 +28,21 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let config = config::Config::from_env()?;
 
-    let conn = db::init(&config.db_path)?;
-
-    let cache = Arc::new(FlagCache::new());
-    let flags = flag_repo::find_all(&conn, FlagFilter::Active)?;
-
-    cache.hydrate(flags.into_iter().map(|flag| {
-        (
-            flag.key().to_owned(),
-            matches!(flag.status(), FlagStatus::Enabled),
-        )
-    }));
+    let _ = db::init(&config.db_path)?;
 
     let (waker, wake_rx) = std::sync::mpsc::sync_channel::<()>(1);
 
+    let pool = db::create_pool(&config.db_path)?;
+    let service = FlagService::new(pool, waker);
+    let cache = Arc::new(FlagCache::new());
+
+    let snapshot = service.load_snapshot()?;
+    cache.store(snapshot);
+
     worker::spawn_outbox_worker(&config.db_path, config.poll_interval, cache, wake_rx)?;
 
-    let pool = db::create_pool(&config.db_path)?;
     let state = AppState {
-        service: Arc::new(FlagService::new(pool, waker)),
+        service: Arc::new(service),
         admin_key: Arc::from(config.admin_key),
     };
 

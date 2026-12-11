@@ -1,6 +1,7 @@
+use crate::audit_repo;
 use crate::domain::DomainEvent;
 use crate::outbox_repo;
-use crate::{audit_repo, cache::FlagCache};
+use crate::outbox_repo::OutboxEvent;
 
 use rusqlite::{Result, Transaction};
 
@@ -21,13 +22,11 @@ pub fn notify_sync_subscribers(tx: &Transaction, event: &DomainEvent) -> Result<
     Ok(())
 }
 
-pub fn handle_dispatch(event: &DomainEvent) {
-    println!("🚀 Dispatching event -> Payload: {:?}", event.payload);
+pub fn handle_dispatch(e: &OutboxEvent) {
+    println!("🚀 Dispatching event #{} -> Payload: {:?}", e.seq, e.event.payload);
 }
 
-pub fn notify_async_subscribers(events: &[DomainEvent], cache: &FlagCache) {
-    cache.apply(events);
-
+pub fn notify_async_subscribers(events: &[OutboxEvent]) {
     for event in events {
         handle_dispatch(event);
     }

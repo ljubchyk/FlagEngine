@@ -1,4 +1,4 @@
-use evaluator::{Operator, Rollout, Rule, Value};
+use evaluator::{FlagConfig, Operator, Rollout, Rule, Value};
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -9,11 +9,11 @@ const MAX_ROLLOUT: u16 = 10_000;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type")]
 pub enum EventPayload {
-    FlagCreated { enabled: bool },
+    FlagCreated { enabled: bool, rules: Vec<Rule>, default: Value },
     FlagEnabled,
     FlagDisabled,
     FlagArchived,
-    RulesSet { rules: Vec<Rule>, default: Value },
+    FlagRulesUpdated { rules: Vec<Rule>, default: Value },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -24,7 +24,7 @@ pub struct DomainEvent {
     pub occurred_at: i64,
 }
 
-fn now_ms() -> i64 {
+pub fn now_ms() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("system clock is before 1970")
@@ -141,7 +141,14 @@ impl Flag {
             updated_at: now_ms(),
         };
 
-        let event = flag.event(actor, EventPayload::FlagCreated { enabled: false });
+        let event = flag.event(
+            actor,
+            EventPayload::FlagCreated {
+                enabled: false,
+                rules: Vec::new(),
+                default: Value::Bool(false),
+            },
+        );
 
         Ok((flag, event))
     }
@@ -212,7 +219,7 @@ impl Flag {
 
         let event = self.event(
             actor,
-            EventPayload::RulesSet {
+            EventPayload::FlagRulesUpdated {
                 rules: self.rules.clone(),
                 default: self.default.clone(),
             },
@@ -271,6 +278,18 @@ impl Flag {
 
     pub fn can_archive(&self) -> bool {
         !self.is_archived()
+    }
+
+    pub fn to_config(&self) -> Option<FlagConfig> {
+        if self.is_archived() {
+            return None;
+        }
+
+        Some(FlagConfig { 
+            key: self.key().to_owned(), 
+            enabled: self.status == FlagStatus::Enabled,
+            rules: self.rules.clone(), default: self.default.to_owned() 
+        })
     }
 
     fn event(&self, actor: String, payload: EventPayload) -> DomainEvent {

@@ -1,12 +1,14 @@
 use evaluator::{Rule, Value};
 use rusqlite::TransactionBehavior;
+use std::sync::Arc;
 use std::sync::mpsc::SyncSender;
 
 use crate::app_error::AppError;
 use crate::domain::DomainEvent;
 use crate::flag_repo::FlagFilter;
 use crate::handlers::notify_sync_subscribers;
-use crate::{audit_repo, flag_repo};
+use crate::snapshot::Snapshot;
+use crate::{audit_repo, flag_repo, outbox_repo};
 use crate::{db::DbPool, domain::Flag};
 
 #[derive(Debug)]
@@ -95,7 +97,13 @@ impl FlagService {
         Ok(())
     }
 
-    pub fn set_flag_rules(&self, key: String, actor: String, rules: Vec<Rule>, default: Value) -> Result<(), AppError> {
+    pub fn set_flag_rules(
+        &self,
+        key: String,
+        actor: String,
+        rules: Vec<Rule>,
+        default: Value,
+    ) -> Result<(), AppError> {
         let mut conn = self.pool.get()?;
         let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
 
@@ -143,5 +151,19 @@ impl FlagService {
             events: audit.into_iter().map(|(_, event)| event).collect(),
             next_before,
         })
+    }
+
+    pub fn load_snapshot(&self) -> Result<Snapshot, AppError> {
+        let mut conn = self.pool.get()?;
+        let tx = conn.transaction()?;
+
+        let version = outbox_repo::last_seq(&tx)?;
+        let flags = flag_repo::find_all(&tx, FlagFilter::default())?
+            .iter()
+            .filter_map(Flag::to_config)
+            .map(|c| (c.key.clone(), Arc::new(c)))
+            .collect();
+
+        Ok(Snapshot { version, flags })
     }
 }

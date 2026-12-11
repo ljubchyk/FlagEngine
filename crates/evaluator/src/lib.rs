@@ -49,8 +49,8 @@ pub struct FlagConfig {
     pub rules: Vec<Rule>,
     /// Returned when the flag is enabled but no rule matches.
     pub default: Value,
-    /// Returned when the flag is disabled.
-    pub off: Value,
+    // Returned when the flag is disabled.
+    // pub off: Value,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -75,7 +75,7 @@ pub struct Evaluation {
 pub fn evaluate(flag: &FlagConfig, ctx: &EvalContext) -> Evaluation {
     if !flag.enabled {
         return Evaluation {
-            value: flag.off.clone(),
+            value: Value::Bool(false),
             reason: Reason::Off,
         };
     }
@@ -209,7 +209,10 @@ mod tests {
     #[test]
     fn first_matching_rule_wins() {
         let f = flag(vec![
-            rule(vec![cond("country", Operator::Eq("pl".into()))], Rollout::All),
+            rule(
+                vec![cond("country", Operator::Eq("pl".into()))],
+                Rollout::All,
+            ),
             rule(vec![cond("plan", Operator::Eq("pro".into()))], Rollout::All),
             rule(vec![], Rollout::All),
         ]);
@@ -236,13 +239,22 @@ mod tests {
     fn operators() {
         let c = ctx(None, &[("email", "dev@flagengine.io"), ("country", "ua")]);
 
-        assert!(condition_matches(&cond("country", Operator::Eq("ua".into())), &c));
-        assert!(!condition_matches(&cond("country", Operator::Eq("UA".into())), &c));
+        assert!(condition_matches(
+            &cond("country", Operator::Eq("ua".into())),
+            &c
+        ));
+        assert!(!condition_matches(
+            &cond("country", Operator::Eq("UA".into())),
+            &c
+        ));
         assert!(condition_matches(
             &cond("country", Operator::In(vec!["pl".into(), "ua".into()])),
             &c
         ));
-        assert!(!condition_matches(&cond("country", Operator::In(vec![])), &c));
+        assert!(!condition_matches(
+            &cond("country", Operator::In(vec![])),
+            &c
+        ));
         assert!(condition_matches(
             &cond("email", Operator::Contains("@flagengine.io".into())),
             &c
@@ -252,14 +264,23 @@ mod tests {
     #[test]
     fn missing_attribute_does_not_match() {
         let c = ctx(None, &[]);
-        assert!(!condition_matches(&cond("country", Operator::Eq("ua".into())), &c));
+        assert!(!condition_matches(
+            &cond("country", Operator::Eq("ua".into())),
+            &c
+        ));
     }
 
     #[test]
     fn rollout_bounds() {
         let c = ctx(Some("user-1"), &[]);
-        assert_eq!(evaluate(&flag(vec![rule(vec![], Rollout::Percentage(0))]), &c).reason, Reason::Default);
-        assert_eq!(evaluate(&flag(vec![rule(vec![], Rollout::Percentage(10_000))]), &c).reason, Reason::Rule(0));
+        assert_eq!(
+            evaluate(&flag(vec![rule(vec![], Rollout::Percentage(0))]), &c).reason,
+            Reason::Default
+        );
+        assert_eq!(
+            evaluate(&flag(vec![rule(vec![], Rollout::Percentage(10_000))]), &c).reason,
+            Reason::Rule(0)
+        );
     }
 
     #[test]
@@ -295,10 +316,13 @@ mod tests {
     #[test]
     fn value_json_roundtrip() {
         assert_eq!(serde_json::to_string(&Value::Bool(true)).unwrap(), "true");
-        assert_eq!(serde_json::from_str::<Value>("false").unwrap(), Value::Bool(false));
+        assert_eq!(
+            serde_json::from_str::<Value>("false").unwrap(),
+            Value::Bool(false)
+        );
         assert!(serde_json::from_str::<Value>("\"x\"").is_err());
     }
-    
+
     #[test]
     fn rules_json_format_is_stable() {
         let json = r#"[{

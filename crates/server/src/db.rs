@@ -66,12 +66,12 @@ pub fn init(db_path: &str) -> Result<Connection> {
 
          CREATE TABLE IF NOT EXISTS outbox (
              seq INTEGER PRIMARY KEY AUTOINCREMENT,
-             status TEXT NOT NULL DEFAULT 'Pending' CHECK (status IN ('Pending', 'Completed', 'Failed')),
-             payload TEXT NOT NULL
+             payload TEXT NOT NULL,
+             processed_at INTEGER -- NULL = not handled
          );
 
          CREATE INDEX IF NOT EXISTS idx_outbox_pending 
-         ON outbox(seq) WHERE status = 'Pending';",
+         ON outbox (seq) WHERE processed_at IS NULL;",
     )?;
 
     Ok(conn)
