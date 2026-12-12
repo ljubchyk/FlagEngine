@@ -305,3 +305,62 @@ impl Flag {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use evaluator::{Condition, Operator, Rollout};
+
+    const ACTOR: &str = "test";
+
+    fn new_flag() -> Flag {
+        Flag::create("checkout".to_owned(), ACTOR.to_owned()).unwrap().0
+    }
+
+    fn rule(rollout: Rollout, conditions: Vec<Condition>) -> Rule {
+        Rule { conditions, rollout, value: Value::Bool(true) }
+    }
+
+    fn set(flag: &mut Flag, rules: Vec<Rule>) -> Result<Option<DomainEvent>, AppError> {
+        flag.set_rules(rules, Value::Bool(false), ACTOR.to_owned())
+    }
+
+    #[test]
+    fn rejects_rollout_above_limit() {
+        let result = set(&mut new_flag(), vec![rule(Rollout::Percentage(10_001), vec![])]);
+        assert!(matches!(result, Err(AppError::InvalidRules(_))));
+    }
+
+    #[test]
+    fn accepts_rollout_at_limit() {
+        let result = set(&mut new_flag(), vec![rule(Rollout::Percentage(10_000), vec![])]);
+        assert!(matches!(result, Ok(Some(_))));
+    }
+
+    #[test]
+    fn rejects_empty_in_list() {
+        let condition = Condition {
+            attribute: "country".to_owned(),
+            operator: Operator::In(vec![]),
+        };
+        let result = set(&mut new_flag(), vec![rule(Rollout::All, vec![condition])]);
+        assert!(matches!(result, Err(AppError::InvalidRules(_))));
+    }
+
+    #[test]
+    fn same_rules_are_a_noop() {
+        let mut flag = new_flag();
+        let rules = vec![rule(Rollout::Percentage(5_000), vec![])];
+
+        assert!(set(&mut flag, rules.clone()).unwrap().is_some());
+        assert!(set(&mut flag, rules).unwrap().is_none());
+    }
+
+    #[test]
+    fn archived_flag_rejects_rules() {
+        let mut flag = new_flag();
+        flag.archive(ACTOR.to_owned());
+
+        assert!(matches!(set(&mut flag, vec![]), Err(AppError::Archived)));
+    }
+}

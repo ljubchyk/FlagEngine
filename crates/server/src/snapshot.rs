@@ -60,3 +60,67 @@ impl Snapshot {
 // update для невідомого ключа нічого не робить. Така ситуація можлива, лише якщо подію про створення відсічено версією, а подія зміни ні, але через монотонність seq це неможливо. Мовчазний if let тут безпечніший за паніку, бо воркер не повинен падати на розбіжності знімка.
 // FlagArchived видаляє ключ, бо архівні флаги в знімок не потрапляють (так само, як у to_config). remove повертає Option, його значення ми відкидаємо.
 // Версія просувається в кінці й лише для застосованих подій, тож пропущена подія знімок не змінює взагалі.
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::domain::DomainEvent;
+    use evaluator::Value;
+
+    fn event(seq: i64, key: &str, payload: EventPayload) -> OutboxEvent {
+        OutboxEvent {
+            seq,
+            event: DomainEvent {
+                key: key.to_owned(),
+                actor: "test".to_owned(),
+                payload,
+                occurred_at: 0,
+            },
+        }
+    }
+
+    fn created(seq: i64, key: &str) -> OutboxEvent {
+        event(
+            seq,
+            key,
+            EventPayload::FlagCreated { enabled: false, rules: vec![], default: Value::Bool(false) },
+        )
+    }
+
+    #[test]
+    fn skips_events_at_or_below_version() {
+        let mut snapshot = Snapshot { version: 10, flags: HashMap::new() };
+
+        snapshot.apply(&created(10, "f"));
+        assert!(snapshot.flags.is_empty());
+        assert_eq!(snapshot.version, 10);
+
+        snapshot.apply(&created(11, "f"));
+        assert!(snapshot.flags.contains_key("f"));
+        assert_eq!(snapshot.version, 11);
+    }
+
+    #[test]
+    fn enable_then_archive() {
+        let mut snapshot = Snapshot::empty();
+        snapshot.apply(&created(1, "f"));
+        snapshot.apply(&event(2, "f", EventPayload::FlagEnabled));
+        assert!(snapshot.flags["f"].enabled);
+
+        snapshot.apply(&event(3, "f", EventPayload::FlagArchived));
+        assert!(!snapshot.flags.contains_key("f"));
+        assert_eq!(snapshot.version, 3);
+    }
+
+    #[test]
+    fn reader_keeps_old_config_after_update() {
+        let mut snapshot = Snapshot::empty();
+        snapshot.apply(&created(1, "f"));
+
+        let held = snapshot.flags["f"].clone(); // a reader holding the Arc
+        snapshot.apply(&event(2, "f", EventPayload::FlagEnabled));
+
+        assert!(!held.enabled);
+        assert!(snapshot.flags["f"].enabled);
+    }
+}
