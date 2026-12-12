@@ -18,8 +18,6 @@ pub struct UnreadableEvent {
     pub source: rusqlite::Error,
 }
 
-pub type PendingItem = std::result::Result<OutboxEvent, UnreadableEvent>;
-
 impl ToSql for DomainEvent {
     fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
         let json =
@@ -44,7 +42,7 @@ pub fn enqueue(tx: &Transaction, event: &DomainEvent) -> Result<i64> {
     Ok(tx.last_insert_rowid())
 }
 
-pub fn fetch_pending(conn: &Connection, limit: u32) -> Result<Vec<PendingItem>> {
+pub fn fetch_pending(conn: &Connection, limit: u32) -> Result<Vec<std::result::Result<OutboxEvent, UnreadableEvent>>> {
     let mut stmt = conn.prepare_cached(
         "SELECT seq, payload FROM outbox WHERE processed_at IS NULL ORDER BY seq LIMIT ?1",
     )?;

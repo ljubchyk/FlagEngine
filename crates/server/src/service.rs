@@ -159,7 +159,7 @@ impl FlagService {
         let tx = conn.transaction()?;
 
         let version = outbox_repo::last_seq(&tx)?;
-        let flags = flag_repo::find_all(&tx, FlagFilter::default())?
+        let flags = flag_repo::find_all(&tx, FlagFilter::Active)?
             .iter()
             .filter_map(Flag::to_config)
             .map(|c| (c.key.clone(), Arc::new(c)))

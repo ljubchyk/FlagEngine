@@ -24,9 +24,7 @@ impl FromSql for FlagStatus {
     }
 }
 
-#[derive(Default)]
 pub enum FlagFilter {
-    #[default]
     Active,
     All,
 }
