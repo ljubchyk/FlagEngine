@@ -170,7 +170,7 @@ impl EventRow {
 fn layout(title: &str, css: &str, body: Markup) -> Markup {
     html! {
         (DOCTYPE)
-        html lang="uk" style="scrollbar-gutter: stable;" {
+        html lang="en" style="scrollbar-gutter: stable;" {
             head {
                 meta charset="UTF-8";
                 meta name="viewport" content="width=device-width, initial-scale=1.0";
@@ -413,6 +413,8 @@ fn new_flag_view() -> Markup {
                         r#"1-64 characters: a-z, 0-9, ".", "_" and "-"."#
                         br;
                         "Must start and end with a letter or digit."
+                        br;
+                        "Must not be \"new\"."
                         br;
                         "The key cannot be changed later and cannot be reused after archiving."
                     }
