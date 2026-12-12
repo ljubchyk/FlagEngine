@@ -3,7 +3,6 @@ use std::{env, fmt::Display, net::SocketAddr, str::FromStr, time::Duration};
 pub struct Config {
     pub addr: SocketAddr,
     pub db_path: String,
-    pub admin_key: String,
     pub poll_interval: Duration,
 }
 
@@ -23,7 +22,6 @@ where
 
 impl Config {
     pub fn from_env() -> Result<Self, String> {
-        let admin_key = var("FLAGENGINE_ADMIN_KEY").ok_or("FLAGENGINE_ADMIN_KEY is required")?;
         let db_path = var("FLAGENGINE_DB_PATH").unwrap_or("db.sqlite".to_owned());
         let addr = parse_var::<SocketAddr>("FLAGENGINE_ADDR", "127.0.0.1:3000")?;
         let poll_ms = parse_var::<u64>("FLAGENGINE_POLL_INTERVAL_MS", "5000")?;
@@ -31,7 +29,6 @@ impl Config {
         Ok(Self {
             addr,
             db_path,
-            admin_key,
             poll_interval: Duration::from_millis(poll_ms),
         })
     }

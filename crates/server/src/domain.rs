@@ -36,6 +36,10 @@ fn validate_key(raw: &str) -> Result<(), AppError> {
         return Err(AppError::InvalidKey("must be 1-64 characters"));
     }
 
+    if raw == "new" {
+        return Err(AppError::InvalidKey("must not be \"new\""));
+    }
+
     let alnum = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit();
     if !raw
         .chars()

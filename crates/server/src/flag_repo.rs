@@ -28,7 +28,6 @@ impl FromSql for FlagStatus {
 pub enum FlagFilter {
     #[default]
     Active,
-    Archived,
     All,
 }
 
@@ -96,7 +95,6 @@ pub fn find(conn: &Connection, key: &str) -> Result<Option<Flag>> {
 pub fn find_all(conn: &Connection, filter: FlagFilter) -> Result<Vec<Flag>> {
     let where_closure = match filter {
         FlagFilter::Active => " WHERE status <> 'archived'",
-        FlagFilter::Archived => " WHERE status = 'archived'",
         FlagFilter::All => "",
     };
     let sql = format!(

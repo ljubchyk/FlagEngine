@@ -43,7 +43,6 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let state = AppState {
         service: Arc::new(service),
-        admin_key: Arc::from(config.admin_key),
     };
 
     let listener = tokio::net::TcpListener::bind(config.addr).await?;

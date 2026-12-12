@@ -97,6 +97,7 @@ impl FlagService {
         Ok(())
     }
 
+    #[expect(dead_code, reason = "called by the rule editor (step 6)")]
     pub fn set_flag_rules(
         &self,
         key: String,

@@ -25,14 +25,14 @@ const ARCHIVE_CONFIRMATION_MSG: &str =
 
 pub fn router() -> Router<AppState> {
     Router::new()
-        .route("/admin", get(flags_page))
-        .route("/admin/flags", post(create_flag))
-        .route("/admin/flags/new", get(new_flag_page))
-        .route("/admin/flags/{key}", get(flag_page))
-        .route("/admin/flags/{key}/enable", post(enable_flag))
-        .route("/admin/flags/{key}/disable", post(disable_flag))
-        .route("/admin/flags/{key}/archive", post(archive_flag))
-        .route("/admin/flags/{key}/audit", get(audit_flag_page))
+        .route("/", get(flags_page))
+        .route("/flags", post(create_flag))
+        .route("/flags/new", get(new_flag_page))
+        .route("/flags/{key}", get(flag_page))
+        .route("/flags/{key}/enable", post(enable_flag))
+        .route("/flags/{key}/disable", post(disable_flag))
+        .route("/flags/{key}/archive", post(archive_flag))
+        .route("/flags/{key}/audit", get(audit_flag_page))
 }
 
 fn format_utc(ms: i64) -> String {
@@ -52,21 +52,21 @@ fn format_utc(ms: i64) -> String {
 
 mod paths {
     pub fn flag(key: &str) -> String {
-        format!("/admin/flags/{key}")
+        format!("/flags/{key}")
     }
     pub fn enable(key: &str) -> String {
-        format!("/admin/flags/{key}/enable")
+        format!("/flags/{key}/enable")
     }
     pub fn disable(key: &str) -> String {
-        format!("/admin/flags/{key}/disable")
+        format!("/flags/{key}/disable")
     }
     pub fn archive(key: &str) -> String {
-        format!("/admin/flags/{key}/archive")
+        format!("/flags/{key}/archive")
     }
     pub fn audit(key: &str) -> String {
-        format!("/admin/flags/{key}/audit")
+        format!("/flags/{key}/audit")
     }
-    pub const NEW: &str = "/admin/flags/new";
+    pub const NEW: &str = "/flags/new";
 }
 
 struct FlagRow {
@@ -300,7 +300,7 @@ fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
         html! {
             div.header {
                 h1 { "Flag" }
-                a.btn-secondary href="/admin" { "← Flags" }
+                a.btn-secondary href="/" { "← Flags" }
             }
 
             (flag_subheader(row))
@@ -308,17 +308,17 @@ fn flag_view(row: &FlagRow, events: &[EventRow], has_more: bool) -> Markup {
             @if !row.is_archived() {
                 div.actions {
                     @if row.can_disable() {
-                        form method="POST" action={ "/admin/flags/" (key) "/disable?next=flag" } {
+                        form method="POST" action={ "/flags/" (key) "/disable?next=flag" } {
                             button.btn-primary { "Turn off" }
                         }
                     }
                     @if row.can_enable() {
-                        form method="POST" action={ "/admin/flags/" (key) "/enable?next=flag" } {
+                        form method="POST" action={ "/flags/" (key) "/enable?next=flag" } {
                             button.btn-primary { "Turn on" }
                         }
                     }
                     @if row.can_archive() {
-                        form method="POST" action={ "/admin/flags/" (key) "/archive?next=flag" }
+                        form method="POST" action={ "/flags/" (key) "/archive?next=flag" }
                         onsubmit=( format!("return confirm('{ARCHIVE_CONFIRMATION_MSG}')") ) {
                             button.btn-secondary { "Archive" }
                         }
@@ -387,7 +387,7 @@ async fn create_flag(
     tokio::task::spawn_blocking(move || service.create_flag(form.key, "admin".to_owned()))
         .await??;
 
-    Ok(Redirect::to("/admin"))
+    Ok(Redirect::to("/"))
 }
 
 async fn new_flag_page() -> Result<Html<String>, AppError> {
@@ -401,11 +401,11 @@ fn new_flag_view() -> Markup {
         html! {
             div.header {
                 h1 { "New flag" }
-                a.btn-secondary href="/admin" { "← Flags" }
+                a.btn-secondary href="/" { "← Flags" }
             }
 
             form.form-card method="POST"
-                action="/admin/flags" {
+                action="/flags" {
                     label for="key" { "Key" }
                     input #key name="key" type="text" autofocus
                         autocomplete="off" spellcheck="false";
@@ -418,7 +418,7 @@ fn new_flag_view() -> Markup {
                     }
                     div.actions {
                         button.btn-primary type="submit" { "Create" }
-                        a.btn-secondary href="/admin" { "Cancel" }
+                        a.btn-secondary href="/" { "Cancel" }
                     }
                 }
         },
@@ -433,8 +433,8 @@ struct Next {
 impl Next {
     fn target(&self, key: &str) -> String {
         match self.next.as_deref() {
-            Some("flag") => format!("/admin/flags/{key}"),
-            _ => "/admin".to_owned(),
+            Some("flag") => format!("/flags/{key}"),
+            _ => "/".to_owned(),
         }
     }
 }
@@ -513,7 +513,7 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
         html! {
             div.header {
                 h1 { "History" }
-                a.btn-secondary href={"/admin/flags/" (key)} { "← Flag" }
+                a.btn-secondary href={"/flags/" (key)} { "← Flag" }
             }
 
             (flag_subheader(row))
@@ -523,7 +523,7 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
             } @else {
                 (events_table(events))
                 @if let Some(before) = next_before {
-                    a.more href={ "/admin/flags/" (key) "/audit?before=" (&before) } { "Older →" }
+                    a.more href={ "/flags/" (key) "/audit?before=" (&before) } { "Older →" }
                 }
             }
         },
@@ -532,7 +532,7 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
 
 // // Сторінка створення прапорця:
 // nav.breadcrumbs {
-//     a href="/admin" { "Flags" }
+//     a href="/" { "Flags" }
 //     span.sep { "/" }
 // }
 // div.header {
@@ -541,7 +541,7 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
 
 // // Сторінка прапорця:
 // nav.breadcrumbs {
-//     a href="/admin" { "Flags" }
+//     a href="/" { "Flags" }
 //     span.sep { "/" }
 // }
 // div.header {
@@ -555,7 +555,7 @@ fn audit_view(row: &FlagRow, events: &[EventRow], next_before: Option<i64>) -> M
 
 // // Сторінка історії:
 // nav.breadcrumbs {
-//     a href="/admin" { "Flags" }
+//     a href="/" { "Flags" }
 //     span.sep { "/" }
 //     a href=(paths::flag(key)) { "Flag" }
 //     span.sep { "/" }
